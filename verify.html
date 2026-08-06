@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>How to Verify Your Device | Behind the Curtain</title>
+    <meta name="description" content="Don't trust, verify. How to check the firmware on your SeedSigner against upstream signed releases before you trust it with real funds.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="cursor-glow"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">₿</span>
+                <span class="logo-text">Behind the Curtain</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="projects.html">Projects</a></li>
+                <li><a href="writings.html">Writings</a></li>
+                <li><a href="journal.html">Journal</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="section page-header">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="pulse"></span>
+                Verification
+            </div>
+            <h1>Don't Trust, <span class="gradient-text">Verify</span></h1>
+            <p class="hero-subtitle">The same principle that applies to Bitcoin nodes applies to the hardware on your desk. Here's how to check it yourself instead of taking our word for it.</p>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <div class="product-body-section">
+                <p class="lead" style="font-size:1.15rem; color: var(--color-text); margin-bottom: 16px;">Behind the Curtain sources parts, assembles hardware, and tests fit and function. We do not write, control, or have any special ability to alter the open-source firmware that runs on devices like SeedSigner. That firmware is published, signed, and verifiable independently of us — and you should independently verify it before trusting a device with real funds.</p>
+                <p>This isn't a courtesy disclaimer. It's the whole point of an air-gapped, open-source signing device: you shouldn't have to trust <em>us</em>, or Amazon, or anyone in between. You only need to trust that the signature on the software matches the developer's published key, and that reproducible builds match the published source. Below is how to check both.</p>
+            </div>
+
+            <div class="verify-steps">
+                <div class="verify-step">
+                    <div class="verify-step-number">01</div>
+                    <div class="verify-step-content">
+                        <h3>Download the release from the source, not from us</h3>
+                        <p>Go straight to the official SeedSigner GitHub releases page and download the <span class="inline-code">.img.zip</span> file for your Pi model, along with its matching <span class="inline-code">.sha256</span> and <span class="inline-code">.sig</span> files. If your kit shipped with a microSD card, treat it as blank — don't trust a pre-written card, flash it yourself from a file you downloaded and verified.</p>
+                    </div>
+                </div>
+                <div class="verify-step">
+                    <div class="verify-step-number">02</div>
+                    <div class="verify-step-content">
+                        <h3>Import the project's public key</h3>
+                        <p>Fetch the SeedSigner signing key from Keybase: <span class="inline-code">gpg --fetch-keys https://keybase.io/seedsigner/pgp_keys.asc</span></p>
+                    </div>
+                </div>
+                <div class="verify-step">
+                    <div class="verify-step-number">03</div>
+                    <div class="verify-step-content">
+                        <h3>Verify the signature</h3>
+                        <p>Run <span class="inline-code">gpg --verify seedsigner_os.X.X.X.piX.img.zip.sha256.sig</span> (with the matching <span class="inline-code">.sha256</span> file in the same folder). GPG should report a "Good signature." Windows users can do the same thing with Kleopatra's "Verify" option instead of the command line.</p>
+                    </div>
+                </div>
+                <div class="verify-step">
+                    <div class="verify-step-number">04</div>
+                    <div class="verify-step-content">
+                        <h3>Check the key fingerprint out-of-band</h3>
+                        <p>A "good signature" only proves the file matches <em>some</em> key — confirm it's the right key by comparing the fingerprint against the SeedSigner project's Keybase profile and other independent, out-of-band posts. Ignore any name or email on the key; only the fingerprint counts.</p>
+                    </div>
+                </div>
+                <div class="verify-step">
+                    <div class="verify-step-number">05</div>
+                    <div class="verify-step-content">
+                        <h3>Flash it yourself</h3>
+                        <p>Once verified, write the image to the microSD card yourself (Raspberry Pi Imager or Balena Etcher both work). This is also why we don't sell a pre-flashed option — the point of verifying is that you did it, on hardware you control, immediately before use.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="trust-note" style="max-width: 800px; margin: 0 auto 60px;">
+                <span class="trust-icon">ℹ️</span>
+                <p>Accessories like the ClockChain, Seed Stamp Kit, and 3D-printed cases don't run signable firmware, so this process doesn't apply to them the same way — but the same instinct does: check dimensions, check materials, and don't take a shop's word for anything you can verify yourself.</p>
+            </div>
+
+            <div class="section-header">
+                <span class="section-tag">Official Sources</span>
+                <h2>Go Straight to the Upstream Project</h2>
+            </div>
+            <div class="verify-links">
+                <div class="verify-link-card">
+                    <h4>SeedSigner Project Site</h4>
+                    <a href="https://seedsigner.com/" target="_blank" rel="noopener">seedsigner.com →</a>
+                    <p>Official project site, hardware guides, and software downloads.</p>
+                </div>
+                <div class="verify-link-card">
+                    <h4>Verifying Your Download</h4>
+                    <a href="https://github.com/SeedSigner/seedsigner#verifying-your-download" target="_blank" rel="noopener">github.com/SeedSigner →</a>
+                    <p>The project's own step-by-step GPG verification instructions, straight from the source repo.</p>
+                </div>
+                <div class="verify-link-card">
+                    <h4>Official Releases</h4>
+                    <a href="https://github.com/SeedSigner/seedsigner/releases" target="_blank" rel="noopener">GitHub Releases →</a>
+                    <p>Signed firmware images, checksums, and release notes.</p>
+                </div>
+                <div class="verify-link-card">
+                    <h4>Public Key / Fingerprint</h4>
+                    <a href="https://keybase.io/seedsigner" target="_blank" rel="noopener">keybase.io/seedsigner →</a>
+                    <p>Out-of-band identity for confirming the signing key fingerprint.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">₿</span>
+                        <span class="logo-text">Behind the Curtain</span>
+                    </a>
+                    <p>Building for the decentralized future.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="projects.html">Projects</a></li>
+                            <li><a href="writings.html">Writings</a></li>
+                            <li><a href="journal.html">Journal</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="verify.html">How We Verify</a></li>
+                            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p class="footer-quote">Don't trust, verify. ₿</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>

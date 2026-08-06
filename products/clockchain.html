@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClockChain | Behind the Curtain</title>
+    <meta name="description" content="A Bitcoin block clock for your desk — block height, price, and sats-per-dollar. Honest about where the data comes from.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://cdn.snipcart.com">
+    <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.0/default/snipcart.css" />
+</head>
+<body>
+    <div class="cursor-glow"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">₿</span>
+                <span class="logo-text">Behind the Curtain</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../shop.html" class="active">Shop</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../writings.html">Writings</a></li>
+                <li><a href="../journal.html">Journal</a></li>
+                <li><a href="../contact.html" class="nav-cta">Contact</a></li>
+            </ul>
+            <a href="#" class="nav-cart snipcart-checkout" aria-label="Open cart">
+                <span class="cart-icon">🛒</span>
+                <span class="snipcart-items-count">0</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 140px;">
+        <div class="container">
+            <div class="product-hero-grid">
+                <div class="product-gallery">
+                    <div class="product-placeholder-lg">ClockChain</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-eyebrow">Desk Display</span>
+                    <h1>ClockChain</h1>
+                    <p class="lead">A small desk display for people who check the block height more often than they'd like to admit: block height, BTC price, and "Moscow time" (sats-per-dollar), always on.</p>
+
+                    <div class="buy-box">
+                        <div class="buy-box-header">
+                            <div>
+                                <h3>ClockChain — Desk Edition</h3>
+                            </div>
+                            <div class="product-price">$199</div>
+                        </div>
+                        <p class="buy-box-desc">Assembled and tested. Connects over Wi-Fi and is ready to go out of the box — see "Where the Data Comes From" below before you decide what you want it to trust.</p>
+                        <div class="buy-box-actions">
+                            <button
+                                class="snipcart-add-item btn btn-primary"
+                                data-item-id="clockchain-desk-edition"
+                                data-item-price="199.00"
+                                data-item-url="/products/clockchain.html"
+                                data-item-name="ClockChain — Desk Edition"
+                                data-item-description="Bitcoin block height, price, and sats-per-dollar desk display."
+                                data-item-image="/images/products/clockchain.jpg"
+                            >
+                                Add to Cart — $199
+                            </button>
+                            <!--
+                                Future: BTCPay Server "Pay with Bitcoin" button.
+                                Once BTCPay Server is set up, replace this comment with a button/form
+                                that creates a BTCPay invoice for this item (Pay Button or Greenfield API).
+                                Docs: https://docs.btcpayserver.org/Development/Pay-Button/
+
+                                <a href="#" class="btn btn-secondary btcpay-button" data-btcpay-store-id="" data-btcpay-item="clockchain-desk-edition" data-btcpay-price="199.00" data-btcpay-currency="USD">
+                                    ⚡ Pay with Bitcoin
+                                </a>
+                            -->
+                        </div>
+                    </div>
+
+                    <dl class="spec-list">
+                        <div class="spec-row"><dt>Connectivity</dt><dd>Wi-Fi (2.4GHz)</dd></div>
+                        <div class="spec-row"><dt>Power</dt><dd>USB-C</dd></div>
+                        <div class="spec-row"><dt>Block height (default)</dt><dd>Public block explorer API</dd></div>
+                        <div class="spec-row"><dt>Price feed</dt><dd>Public market data API</dd></div>
+                        <div class="spec-row"><dt>Advanced setup</dt><dd>Can point at your own node for block height</dd></div>
+                    </dl>
+
+                    <div class="trust-note">
+                        <span class="trust-icon">🔍</span>
+                        <p>Out of the box, ClockChain trusts a third-party API the same way a browser tab would — it is not running its own consensus validation. See below before assuming otherwise.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-body-section">
+                <div class="section-header">
+                    <span class="section-tag">Honesty Break</span>
+                    <h2>Where the Data Actually Comes From</h2>
+                </div>
+                <p>By default, ClockChain connects to your Wi-Fi and pulls block height from a public block explorer API and price from a public market-data API. That's convenient, but it means the numbers on your desk are only as trustworthy as those third-party services — the same trade-off as checking a block explorer website. This is <strong>not</strong> the same as full-node validation, and we're not going to pretend otherwise.</p>
+                <p>If you run your own Bitcoin full node, ClockChain can be pointed at your node's RPC or Electrum server instead, for the block height specifically. That piece then becomes self-verified — you're reading it from consensus rules you're enforcing yourself, not trusting someone else's API response. Price still comes from an external market feed either way, since price isn't a blockchain-native fact any node can produce on its own.</p>
+                <p>If "don't trust, verify" matters to you for this device specifically, run it against your own node. If you just want a nice desk clock, the default setup works fine — just know which one you're getting.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="../index.html" class="logo">
+                        <span class="logo-icon">₿</span>
+                        <span class="logo-text">Behind the Curtain</span>
+                    </a>
+                    <p>Building for the decentralized future.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="../index.html">Home</a></li>
+                            <li><a href="../shop.html">Shop</a></li>
+                            <li><a href="../about.html">About</a></li>
+                            <li><a href="../projects.html">Projects</a></li>
+                            <li><a href="../writings.html">Writings</a></li>
+                            <li><a href="../journal.html">Journal</a></li>
+                            <li><a href="../contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="../verify.html">How We Verify</a></li>
+                            <li><a href="../shipping-returns.html">Shipping &amp; Returns</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p class="footer-quote">Don't trust, verify. ₿</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+
+    <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
+    <script src="https://cdn.snipcart.com/themes/v3.0/default/snipcart.js"></script>
+</body>
+</html>

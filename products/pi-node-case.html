@@ -46,8 +46,14 @@
     <section class="section" style="padding-top: 140px;">
         <div class="container">
             <div class="product-hero-grid">
-                <div class="product-gallery">
-                    <div class="product-placeholder-lg">Raspberry Pi Node Case</div>
+                <div class="product-gallery" data-product-slug="pi-node-case" data-product-name="Raspberry Pi Node Case">
+                    <div class="gallery-main">
+                        <div class="product-placeholder-lg">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>Raspberry Pi Node Case</span>
+                        </div>
+                    </div>
+                    <div class="gallery-thumbs"></div>
                 </div>
                 <div class="product-info">
                     <span class="product-eyebrow">Accessory / 3D Printed</span>
@@ -68,7 +74,7 @@
                                 data-item-url="/products/pi-node-case.html"
                                 data-item-name="Raspberry Pi Node Case"
                                 data-item-description="3D-printed, ventilated case for a Raspberry Pi running a Bitcoin full node."
-                                data-item-image="/images/products/pi-node-case.jpg"
+                                data-item-image="/assets/images/products/pi-node-case/main.jpg"
                             >
                                 Add to Cart — €22
                             </button>
@@ -132,13 +138,15 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
                 <p class="footer-quote">Don't trust, verify. ₿</p>
             </div>
         </div>
     </footer>
 
     <script src="../script.js"></script>
+
+    <script src="../product-gallery.js"></script>
 
     <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
     <script src="https://cdn.snipcart.com/themes/v3.0/default/snipcart.js"></script>

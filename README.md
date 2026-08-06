@@ -120,16 +120,18 @@ BTC/
 ├── writings.html           # Writings/blog page
 ├── journal.html            # Journal page
 ├── contact.html            # Contact page
-├── products/                  # One HTML file per shop product
+├── products/                  # One HTML file per shop product (filename = slug)
 │   ├── seedsigner-kit.html
 │   ├── clockchain.html
 │   ├── seed-stamp-kit.html
-│   ├── wallet-case.html
+│   ├── hardware-wallet-case.html
 │   ├── multisig-ceremony-tray.html
-│   ├── seed-storage-box.html
-│   ├── seedsigner-jig.html
+│   ├── seed-word-storage-box.html
+│   ├── seedsigner-assembly-jig.html
 │   ├── pi-node-case.html
 │   └── seedsigner-workshop.html
+├── products.json           # ← Product names + photo lists (see "Adding product photos")
+├── product-gallery.js      # Renders galleries/thumbnails from products.json, no build step
 ├── styles.css              # All site styles (shop styles appended at the end)
 ├── script.js               # Main site JavaScript
 ├── content-loader.js       # Loads content from JSON files
@@ -137,8 +139,18 @@ BTC/
 ├── writings.json           # ← UPDATE THIS for new articles
 ├── journal.json            # ← UPDATE THIS for new journal entries
 ├── images/
-│   ├── projects/           # Project images folder
-│   └── products/              # ← Add product photos here (see below)
+│   └── projects/           # Project images folder
+├── assets/
+│   └── images/
+│       └── products/       # ← Add product photos here (see "Adding product photos")
+│           ├── seedsigner-kit/
+│           ├── clockchain/
+│           ├── seed-stamp-kit/
+│           ├── hardware-wallet-case/
+│           ├── multisig-ceremony-tray/
+│           ├── seed-word-storage-box/
+│           ├── seedsigner-assembly-jig/
+│           └── pi-node-case/
 └── README.md               # This file
 ```
 
@@ -148,16 +160,31 @@ The shop is plain static HTML — no build step, no framework. Each product is i
 
 ### Adding a new product
 
-1. **Copy an existing product page** in `products/` that's closest to what you're adding (e.g. copy `wallet-case.html` for another simple 3D-printed accessory, or `seedsigner-kit.html` if the new product needs multiple buy options).
-2. **Update the copy**: title, description, spec list (`<dl class="spec-list">`), and the `trust-note` — be explicit about what's open-source/upstream vs. what's your own sourcing, assembly, or design work. Don't claim a device is "unhackable" or "100% secure"; link to upstream verification docs instead of asserting your own authority.
-3. **Update the `snipcart-add-item` button's data attributes** for each variant:
+1. **Pick a slug** for the product (e.g. `new-thing`) and use it consistently for four things: the product page filename (`products/new-thing.html`), the key in `products.json`, the `data-product-thumb`/`data-product-slug` attribute in the HTML, and the photo folder (`assets/images/products/new-thing/`).
+2. **Copy an existing product page** in `products/` that's closest to what you're adding (e.g. copy `hardware-wallet-case.html` for another simple 3D-printed accessory, or `seedsigner-kit.html` if the new product needs multiple buy options).
+3. **Update `data-product-slug` and `data-product-name`** on the `.product-gallery` div near the top of the page — this is what tells `product-gallery.js` which `products.json` entry and photo folder to use.
+4. **Update the copy**: title, description, spec list (`<dl class="spec-list">`), and the `trust-note` — be explicit about what's open-source/upstream vs. what's your own sourcing, assembly, or design work. Don't claim a device is "unhackable" or "100% secure"; link to upstream verification docs instead of asserting your own authority.
+5. **Update the `snipcart-add-item` button's data attributes** for each variant:
    - `data-item-id` — a unique, permanent slug (Snipcart uses this to track the item; don't change it later, or repeat orders/cart data will orphan)
    - `data-item-price` — must match the price shown in the copy
-   - `data-item-url` — the absolute path to the product page, e.g. `/products/new-product.html` (Snipcart re-fetches this URL to validate the order, so the same data attributes must remain present at that URL)
-   - `data-item-name`, `data-item-description`, `data-item-image` — shown in the cart and on the Snipcart dashboard
-4. **Add a product image** to `images/products/` and point `data-item-image` at it. Until you have a real photo, leave `.product-placeholder` / `.product-placeholder-lg` in place — the site already has a placeholder pattern for products (and projects) without photos.
-5. **Add a card to `shop.html`**: there's a commented-out `<!-- ===== Placeholder: add a new product here ===== -->` block inside `.products-grid` in `shop.html` — copy it, fill it in, and uncomment it.
-6. **Leave the BTCPay Server comment block** on the new product page (copied from the template) — it's intentionally inert until BTCPay is set up; see "Future: Bitcoin payments" below.
+   - `data-item-url` — the absolute path to the product page, e.g. `/products/new-thing.html` (Snipcart re-fetches this URL to validate the order, so the same data attributes must remain present at that URL)
+   - `data-item-name`, `data-item-description` — shown in the cart and on the Snipcart dashboard
+   - `data-item-image` — point this at the same `main.jpg` path you're using in `products.json` (e.g. `/assets/images/products/new-thing/main.jpg`), so the cart thumbnail matches the gallery
+6. **Add an entry to `products.json`** with the product's display name and an `images` array (see "Adding product photos" below) — this is what drives both the shop grid thumbnail and the product page gallery, so don't hardcode image paths anywhere else.
+7. **Add a card to `shop.html`**: there's a commented-out `<!-- ===== Placeholder: add a new product here ===== -->` block inside `.products-grid` in `shop.html` — copy it, fill it in (including `data-product-thumb="new-thing"` on the `.product-image-wrapper`), and uncomment it.
+8. **Leave the BTCPay Server comment block** on the new product page (copied from the template) — it's intentionally inert until BTCPay is set up; see "Future: Bitcoin payments" below.
+
+### Adding product photos
+
+Photos are entirely optional to add code for — drop a correctly-named file into the right folder and it appears on the site automatically, no HTML/JS/JSON edits required for existing products.
+
+- Each product has a folder at `assets/images/products/<slug>/` (the slug matches the product's page filename and its key in `products.json`).
+- Each folder has its own `README.md` listing the exact filenames that product expects — `main.jpg` is always the first/primary photo (used as the shop grid thumbnail); any others are optional gallery photos, shown as thumbnails on the product page in the order listed.
+- **JPG or WebP both work.** `product-gallery.js` tries `.jpg`, `.jpeg`, `.webp`, and `.png` automatically for every path in `products.json`, so you don't need to touch the JSON or rename anything to switch formats — just save the file with the right base name (e.g. `main.webp` works even though `products.json` lists `main.jpg`).
+- Until a photo exists on disk, the site shows a placeholder (camera icon + product name) instead — this is automatic and never breaks the layout, whether a product has 0, 1, or up to 5 photos.
+- A product page's gallery only shows a thumbnail strip if more than one photo actually resolves — a single-photo product just shows that photo large, with no empty thumbnail row.
+- **Recommended image specs**: square (1:1) or 4:3, ~1200px on the long edge, under ~200KB per image so the shop grid and galleries stay fast. Square works best for the grid thumbnails and gallery main image, which are both cropped to a square via CSS (`object-fit: cover`).
+- To add photos for a product not listed above (e.g. if you later add real photos for the SeedSigner Workshop), create `assets/images/products/<slug>/` yourself following the same convention — `products.json` already has an entry pointing at `assets/images/products/seedsigner-workshop/main.jpg` waiting for that folder.
 
 ### Snipcart setup
 

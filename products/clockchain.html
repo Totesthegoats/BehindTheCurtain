@@ -46,8 +46,14 @@
     <section class="section" style="padding-top: 140px;">
         <div class="container">
             <div class="product-hero-grid">
-                <div class="product-gallery">
-                    <div class="product-placeholder-lg">ClockChain</div>
+                <div class="product-gallery" data-product-slug="clockchain" data-product-name="ClockChain">
+                    <div class="gallery-main">
+                        <div class="product-placeholder-lg">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>ClockChain</span>
+                        </div>
+                    </div>
+                    <div class="gallery-thumbs"></div>
                 </div>
                 <div class="product-info">
                     <span class="product-eyebrow">Desk Display</span>
@@ -70,7 +76,7 @@
                                 data-item-url="/products/clockchain.html"
                                 data-item-name="ClockChain — Desk Edition"
                                 data-item-description="Bitcoin block height, price, and sats-per-dollar desk display."
-                                data-item-image="/images/products/clockchain.jpg"
+                                data-item-image="/assets/images/products/clockchain/main.jpg"
                             >
                                 Add to Cart — €199
                             </button>
@@ -147,13 +153,15 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
                 <p class="footer-quote">Don't trust, verify. ₿</p>
             </div>
         </div>
     </footer>
 
     <script src="../script.js"></script>
+
+    <script src="../product-gallery.js"></script>
 
     <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
     <script src="https://cdn.snipcart.com/themes/v3.0/default/snipcart.js"></script>

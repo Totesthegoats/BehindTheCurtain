@@ -193,8 +193,11 @@
             <p class="shop-intro">Open-source hardware and 3D-printed accessories, sourced, assembled, and tested by hand — the same kit I use myself. Flash it, verify it, trust your own keys.</p>
             <div class="products-grid">
                 <article class="product-card">
-                    <div class="product-image-wrapper">
-                        <div class="product-placeholder">SeedSigner Kit</div>
+                    <div class="product-image-wrapper" data-product-thumb="seedsigner-kit">
+                        <div class="product-placeholder">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>SeedSigner Kit</span>
+                        </div>
                         <span class="product-badge badge-kit">Flagship</span>
                     </div>
                     <div class="product-content">
@@ -208,8 +211,11 @@
                     </div>
                 </article>
                 <article class="product-card">
-                    <div class="product-image-wrapper">
-                        <div class="product-placeholder">ClockChain</div>
+                    <div class="product-image-wrapper" data-product-thumb="clockchain">
+                        <div class="product-placeholder">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>ClockChain</span>
+                        </div>
                     </div>
                     <div class="product-content">
                         <span class="product-category">Desk Display</span>
@@ -222,8 +228,11 @@
                     </div>
                 </article>
                 <article class="product-card">
-                    <div class="product-image-wrapper">
-                        <div class="product-placeholder">SeedSigner Workshop</div>
+                    <div class="product-image-wrapper" data-product-thumb="seedsigner-workshop">
+                        <div class="product-placeholder">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>SeedSigner Workshop</span>
+                        </div>
                         <span class="product-badge">Service</span>
                     </div>
                     <div class="product-content">
@@ -287,7 +296,7 @@
                         </div>
                     </div>
                 </div>
-                <form class="contact-form" id="contactForm">
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/xnjbebkz" method="POST">
                     <div class="form-group">
                         <label for="name">Name</label>
                         <input type="text" id="name" name="name" required>
@@ -350,12 +359,13 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
                 <p class="footer-quote">Don't trust, verify. ₿</p>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
+    <script src="product-gallery.js"></script>
 </body>
 </html>

@@ -46,8 +46,14 @@
     <section class="section" style="padding-top: 140px;">
         <div class="container">
             <div class="product-hero-grid">
-                <div class="product-gallery">
-                    <div class="product-placeholder-lg">Hardware Wallet Case</div>
+                <div class="product-gallery" data-product-slug="hardware-wallet-case" data-product-name="Hardware Wallet Case">
+                    <div class="gallery-main">
+                        <div class="product-placeholder-lg">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>Hardware Wallet Case</span>
+                        </div>
+                    </div>
+                    <div class="gallery-thumbs"></div>
                 </div>
                 <div class="product-info">
                     <span class="product-eyebrow">Accessory / 3D Printed</span>
@@ -63,12 +69,12 @@
                         <div class="buy-box-actions">
                             <button
                                 class="snipcart-add-item btn btn-primary"
-                                data-item-id="wallet-case"
+                                data-item-id="hardware-wallet-case"
                                 data-item-price="19.00"
-                                data-item-url="/products/wallet-case.html"
+                                data-item-url="/products/hardware-wallet-case.html"
                                 data-item-name="Hardware Wallet Case"
                                 data-item-description="3D-printed carry case sized for SeedSigner builds and similarly sized DIY signing devices."
-                                data-item-image="/images/products/wallet-case.jpg"
+                                data-item-image="/assets/images/products/hardware-wallet-case/main.jpg"
                             >
                                 Add to Cart — €19
                             </button>
@@ -76,7 +82,7 @@
                                 Future: BTCPay Server "Pay with Bitcoin" button.
                                 See products/seedsigner-kit.html for the full integration comment.
 
-                                <a href="#" class="btn btn-secondary btcpay-button" data-btcpay-store-id="" data-btcpay-item="wallet-case" data-btcpay-price="19.00" data-btcpay-currency="EUR">
+                                <a href="#" class="btn btn-secondary btcpay-button" data-btcpay-store-id="" data-btcpay-item="hardware-wallet-case" data-btcpay-price="19.00" data-btcpay-currency="EUR">
                                     ⚡ Pay with Bitcoin
                                 </a>
                             -->
@@ -131,13 +137,15 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
                 <p class="footer-quote">Don't trust, verify. ₿</p>
             </div>
         </div>
     </footer>
 
     <script src="../script.js"></script>
+
+    <script src="../product-gallery.js"></script>
 
     <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
     <script src="https://cdn.snipcart.com/themes/v3.0/default/snipcart.js"></script>

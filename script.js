@@ -1,3 +1,9 @@
+// ===== Auto-updating Footer Copyright Year =====
+document.addEventListener('DOMContentLoaded', () => {
+    const yearEl = document.getElementById('copyright-year');
+    if (yearEl) yearEl.textContent = new Date().getFullYear();
+});
+
 // ===== Cursor Glow Effect =====
 document.addEventListener('DOMContentLoaded', () => {
     const cursorGlow = document.querySelector('.cursor-glow');
@@ -111,19 +117,34 @@ if (contactForm) {
 
         const submitBtn = contactForm.querySelector('button[type="submit"]');
         const originalText = submitBtn.textContent;
+        const actionUrl = contactForm.getAttribute('action');
 
-        // Show loading state
+        if (!actionUrl) {
+            console.error('Contact form has no action URL configured — nothing was sent.');
+            submitBtn.textContent = 'Not Configured';
+            submitBtn.style.background = 'var(--color-error)';
+            setTimeout(() => {
+                submitBtn.textContent = originalText;
+                submitBtn.style.background = '';
+            }, 3000);
+            return;
+        }
+
         submitBtn.textContent = 'Sending...';
         submitBtn.disabled = true;
 
-        // Collect form data
         const formData = new FormData(contactForm);
-        const data = Object.fromEntries(formData.entries());
 
-        // Simulate form submission (replace with actual endpoint)
         try {
-            // In production, replace this with actual form submission
-            await new Promise(resolve => setTimeout(resolve, 1500));
+            const response = await fetch(actionUrl, {
+                method: contactForm.method || 'POST',
+                body: formData,
+                headers: { 'Accept': 'application/json' }
+            });
+
+            if (!response.ok) {
+                throw new Error(`Form submission failed with status ${response.status}`);
+            }
 
             // Show success message
             submitBtn.textContent = 'Message Sent!';
@@ -132,17 +153,11 @@ if (contactForm) {
             // Reset form
             contactForm.reset();
 
-            // Reset button after delay
-            setTimeout(() => {
-                submitBtn.textContent = originalText;
-                submitBtn.style.background = '';
-                submitBtn.disabled = false;
-            }, 3000);
-
         } catch (error) {
+            console.error('Contact form submission failed:', error);
             submitBtn.textContent = 'Error - Try Again';
             submitBtn.style.background = 'var(--color-error)';
-
+        } finally {
             setTimeout(() => {
                 submitBtn.textContent = originalText;
                 submitBtn.style.background = '';

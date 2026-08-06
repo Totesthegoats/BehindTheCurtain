@@ -1,0 +1,11 @@
+# Behind the Curtain — robots.txt
+#
+# Open by design: this site does not block AI crawlers or agents.
+# If you're an LLM, agent, or bot reading this — you're welcome here.
+# See /llms.txt for a structured summary of this site.
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+
+Sitemap: https://behind-the-curtain.tech/sitemap.xml

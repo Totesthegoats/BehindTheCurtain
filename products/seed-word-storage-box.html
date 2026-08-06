@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SeedSigner Assembly Jig | Behind the Curtain</title>
-    <meta name="description" content="A 3D-printed jig that holds the Pi Zero, screen, and buttons in alignment while you build an unassembled SeedSigner kit.">
+    <title>Seed Word Storage Box | Behind the Curtain</title>
+    <meta name="description" content="A discreet 3D-printed box sized to hold a seed card or a stamped metal backup plate.">
     <link rel="stylesheet" href="../styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -46,37 +46,43 @@
     <section class="section" style="padding-top: 140px;">
         <div class="container">
             <div class="product-hero-grid">
-                <div class="product-gallery">
-                    <div class="product-placeholder-lg">SeedSigner Assembly Jig</div>
+                <div class="product-gallery" data-product-slug="seed-word-storage-box" data-product-name="Seed Word Storage Box">
+                    <div class="gallery-main">
+                        <div class="product-placeholder-lg">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>Seed Word Storage Box</span>
+                        </div>
+                    </div>
+                    <div class="gallery-thumbs"></div>
                 </div>
                 <div class="product-info">
                     <span class="product-eyebrow">Accessory / 3D Printed</span>
-                    <h1>SeedSigner Assembly Jig</h1>
-                    <p class="lead">A printed jig that holds the Pi Zero, display, and buttons in alignment while you build your own SeedSigner. Only useful if you're assembling an <a href="seedsigner-kit.html">unassembled kit</a> yourself — skip it if you bought the pre-assembled option.</p>
+                    <h1>Seed Word Storage Box</h1>
+                    <p class="lead">A small, unlabeled printed box for tucking away a seed card or a stamped metal backup plate somewhere it won't be casually noticed.</p>
 
                     <div class="buy-box">
                         <div class="buy-box-header">
-                            <div><h3>SeedSigner Assembly Jig</h3></div>
-                            <div class="product-price">€12</div>
+                            <div><h3>Seed Word Storage Box</h3></div>
+                            <div class="product-price">€27</div>
                         </div>
-                        <p class="buy-box-desc">Doesn't replace the official build guide — it just holds parts steady so you have both hands free while you follow it.</p>
+                        <p class="buy-box-desc">Sized to fit standard seed cards and most stamped metal plates, including our own <a href="seed-stamp-kit.html">Seed Stamp Kit</a> plates.</p>
                         <div class="buy-box-actions">
                             <button
                                 class="snipcart-add-item btn btn-primary"
-                                data-item-id="seedsigner-assembly-jig"
-                                data-item-price="12.00"
-                                data-item-url="/products/seedsigner-jig.html"
-                                data-item-name="SeedSigner Assembly Jig"
-                                data-item-description="3D-printed jig for aligning Pi Zero, display, and buttons while building an unassembled SeedSigner kit."
-                                data-item-image="/images/products/seedsigner-jig.jpg"
+                                data-item-id="seed-word-storage-box"
+                                data-item-price="27.00"
+                                data-item-url="/products/seed-word-storage-box.html"
+                                data-item-name="Seed Word Storage Box"
+                                data-item-description="3D-printed storage box sized for a seed card or a stamped metal backup plate."
+                                data-item-image="/assets/images/products/seed-word-storage-box/main.jpg"
                             >
-                                Add to Cart — €12
+                                Add to Cart — €27
                             </button>
                             <!--
                                 Future: BTCPay Server "Pay with Bitcoin" button.
                                 See products/seedsigner-kit.html for the full integration comment.
 
-                                <a href="#" class="btn btn-secondary btcpay-button" data-btcpay-store-id="" data-btcpay-item="seedsigner-assembly-jig" data-btcpay-price="12.00" data-btcpay-currency="EUR">
+                                <a href="#" class="btn btn-secondary btcpay-button" data-btcpay-store-id="" data-btcpay-item="seed-word-storage-box" data-btcpay-price="27.00" data-btcpay-currency="EUR">
                                     ⚡ Pay with Bitcoin
                                 </a>
                             -->
@@ -85,13 +91,13 @@
 
                     <dl class="spec-list">
                         <div class="spec-row"><dt>Material</dt><dd>PETG</dd></div>
-                        <div class="spec-row"><dt>Compatible with</dt><dd>SeedSigner unassembled parts kit</dd></div>
-                        <div class="spec-row"><dt>Included instructions?</dt><dd>No — follow the official SeedSigner build guide</dd></div>
+                        <div class="spec-row"><dt>Interior fit</dt><dd>Standard seed cards &amp; most stamped metal plates</dd></div>
+                        <div class="spec-row"><dt>Finish</dt><dd>Matte, unlabeled</dd></div>
                     </dl>
 
                     <div class="trust-note">
                         <span class="trust-icon">🔍</span>
-                        <p>This jig is a Behind the Curtain in-house tool with no relationship to the SeedSigner firmware. Build steps and safety notes come from the upstream project — see <a href="../verify.html">how we verify</a> for links.</p>
+                        <p>Storage only — this box doesn't encrypt, hide, or protect against a determined search. Physical security still depends on where and how you store it.</p>
                     </div>
                 </div>
             </div>
@@ -131,13 +137,15 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
                 <p class="footer-quote">Don't trust, verify. ₿</p>
             </div>
         </div>
     </footer>
 
     <script src="../script.js"></script>
+
+    <script src="../product-gallery.js"></script>
 
     <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
     <script src="https://cdn.snipcart.com/themes/v3.0/default/snipcart.js"></script>

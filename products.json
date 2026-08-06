@@ -1,0 +1,68 @@
+{
+  "seedsigner-kit": {
+    "name": "SeedSigner Kit",
+    "images": [
+      "/assets/images/products/seedsigner-kit/main.jpg",
+      "/assets/images/products/seedsigner-kit/parts-laid-out.jpg",
+      "/assets/images/products/seedsigner-kit/assembled.jpg",
+      "/assets/images/products/seedsigner-kit/packaging.jpg"
+    ]
+  },
+  "clockchain": {
+    "name": "ClockChain",
+    "images": [
+      "/assets/images/products/clockchain/main.jpg",
+      "/assets/images/products/clockchain/display-on.jpg",
+      "/assets/images/products/clockchain/back-ports.jpg"
+    ]
+  },
+  "seed-stamp-kit": {
+    "name": "Seed Stamp Kit",
+    "images": [
+      "/assets/images/products/seed-stamp-kit/main.jpg",
+      "/assets/images/products/seed-stamp-kit/stamps-closeup.jpg",
+      "/assets/images/products/seed-stamp-kit/plates.jpg"
+    ]
+  },
+  "hardware-wallet-case": {
+    "name": "Hardware Wallet Case",
+    "images": [
+      "/assets/images/products/hardware-wallet-case/main.jpg",
+      "/assets/images/products/hardware-wallet-case/fitted.jpg"
+    ]
+  },
+  "multisig-ceremony-tray": {
+    "name": "Multisig Ceremony Tray",
+    "images": [
+      "/assets/images/products/multisig-ceremony-tray/main.jpg",
+      "/assets/images/products/multisig-ceremony-tray/in-use.jpg"
+    ]
+  },
+  "seed-word-storage-box": {
+    "name": "Seed Word Storage Box",
+    "images": [
+      "/assets/images/products/seed-word-storage-box/main.jpg",
+      "/assets/images/products/seed-word-storage-box/open.jpg"
+    ]
+  },
+  "seedsigner-assembly-jig": {
+    "name": "SeedSigner Assembly Jig",
+    "images": [
+      "/assets/images/products/seedsigner-assembly-jig/main.jpg",
+      "/assets/images/products/seedsigner-assembly-jig/in-use.jpg"
+    ]
+  },
+  "pi-node-case": {
+    "name": "Raspberry Pi Node Case",
+    "images": [
+      "/assets/images/products/pi-node-case/main.jpg",
+      "/assets/images/products/pi-node-case/fitted.jpg"
+    ]
+  },
+  "seedsigner-workshop": {
+    "name": "SeedSigner Workshop",
+    "images": [
+      "/assets/images/products/seedsigner-workshop/main.jpg"
+    ]
+  }
+}

@@ -46,8 +46,14 @@
     <section class="section" style="padding-top: 140px;">
         <div class="container">
             <div class="product-hero-grid">
-                <div class="product-gallery">
-                    <div class="product-placeholder-lg">Seed Stamp Kit</div>
+                <div class="product-gallery" data-product-slug="seed-stamp-kit" data-product-name="Seed Stamp Kit">
+                    <div class="gallery-main">
+                        <div class="product-placeholder-lg">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>Seed Stamp Kit</span>
+                        </div>
+                    </div>
+                    <div class="gallery-thumbs"></div>
                 </div>
                 <div class="product-info">
                     <span class="product-eyebrow">Cold Storage / Physical Backup</span>
@@ -70,7 +76,7 @@
                                 data-item-url="/products/seed-stamp-kit.html"
                                 data-item-name="Seed Stamp Kit"
                                 data-item-description="Stainless steel seed phrase backup plates with a letter/number stamp set."
-                                data-item-image="/images/products/seed-stamp-kit.jpg"
+                                data-item-image="/assets/images/products/seed-stamp-kit/main.jpg"
                             >
                                 Add to Cart — €59
                             </button>
@@ -148,13 +154,15 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
                 <p class="footer-quote">Don't trust, verify. ₿</p>
             </div>
         </div>
     </footer>
 
     <script src="../script.js"></script>
+
+    <script src="../product-gallery.js"></script>
 
     <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
     <script src="https://cdn.snipcart.com/themes/v3.0/default/snipcart.js"></script>

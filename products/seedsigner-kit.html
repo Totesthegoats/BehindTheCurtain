@@ -47,8 +47,14 @@
     <section class="section" style="padding-top: 140px;">
         <div class="container">
             <div class="product-hero-grid">
-                <div class="product-gallery">
-                    <div class="product-placeholder-lg">SeedSigner Kit</div>
+                <div class="product-gallery" data-product-slug="seedsigner-kit" data-product-name="SeedSigner Kit">
+                    <div class="gallery-main">
+                        <div class="product-placeholder-lg">
+                            <span class="placeholder-icon" aria-hidden="true">📷</span>
+                            <span>SeedSigner Kit</span>
+                        </div>
+                    </div>
+                    <div class="gallery-thumbs"></div>
                 </div>
                 <div class="product-info">
                     <span class="product-eyebrow">Air-Gapped Signing / Open Source</span>
@@ -62,7 +68,7 @@
                             </div>
                             <div class="product-price">€89</div>
                         </div>
-                        <p class="buy-box-desc">Every part needed to build a SeedSigner yourself: Raspberry Pi Zero (or Zero 2 W), Waveshare LCD HAT, camera module, GPIO header, tactile buttons, and a 3D-printed case. No soldering required. Pair it with our <a href="seedsigner-jig.html">Assembly Jig</a> if you want the parts held steady while you build.</p>
+                        <p class="buy-box-desc">Every part needed to build a SeedSigner yourself: Raspberry Pi Zero (or Zero 2 W), Waveshare LCD HAT, camera module, GPIO header, tactile buttons, and a 3D-printed case. No soldering required. Pair it with our <a href="seedsigner-assembly-jig.html">Assembly Jig</a> if you want the parts held steady while you build.</p>
                         <div class="buy-box-actions">
                             <button
                                 class="snipcart-add-item btn btn-primary"
@@ -71,7 +77,7 @@
                                 data-item-url="/products/seedsigner-kit.html"
                                 data-item-name="SeedSigner Kit — Unassembled Parts Kit"
                                 data-item-description="Unassembled SeedSigner parts kit: Pi Zero, LCD HAT, camera, buttons, case. No firmware included."
-                                data-item-image="/images/products/seedsigner-kit.jpg"
+                                data-item-image="/assets/images/products/seedsigner-kit/main.jpg"
                             >
                                 Add to Cart — €89
                             </button>
@@ -104,7 +110,7 @@
                                 data-item-url="/products/seedsigner-kit.html"
                                 data-item-name="SeedSigner Kit — Pre-Assembled &amp; Tested (Unflashed)"
                                 data-item-description="Pre-assembled, bench-tested SeedSigner. Ships with a blank microSD card — no firmware pre-installed."
-                                data-item-image="/images/products/seedsigner-kit.jpg"
+                                data-item-image="/assets/images/products/seedsigner-kit/main.jpg"
                             >
                                 Add to Cart — €139
                             </button>
@@ -186,13 +192,15 @@
                 </div>
             </div>
             <div class="footer-bottom">
-                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
                 <p class="footer-quote">Don't trust, verify. ₿</p>
             </div>
         </div>
     </footer>
 
     <script src="../script.js"></script>
+
+    <script src="../product-gallery.js"></script>
 
     <!-- Snipcart cart container. Replace data-api-key with your live public API key before deploying. See README "Snipcart setup". -->
     <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>

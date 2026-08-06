@@ -1,0 +1,33 @@
+# Behind the Curtain
+
+> A Bitcoin-focused site combining self-custody hardware (SeedSigner kits, a block clock, metal seed backups, 3D-printed accessories, and workshops) with writing and consulting on Bitcoin, technology, and sound money.
+
+Behind the Curtain is run by an individual in Galway, Ireland. The site's ethos is "don't trust, verify" — self-custody, open-source firmware over proprietary trust, and being explicit about what's independently verifiable versus what's just the site owner's own assembly/sourcing work. See /verify.html for the actual verification steps this site recommends.
+
+## Shop
+
+- [Shop](https://behind-the-curtain.tech/shop.html): Product grid — self-custody hardware kits and accessories.
+- [SeedSigner Kit](https://behind-the-curtain.tech/products/seedsigner-kit.html): Air-gapped, open-source Bitcoin signing device. Sold unassembled or pre-assembled-and-tested, never pre-flashed — buyers flash and verify the firmware themselves.
+- [ClockChain](https://behind-the-curtain.tech/products/clockchain.html): Desk display for block height, BTC price, and sats-per-dollar. Honest documentation of its default (API-based) vs. optional (own full node) data sources.
+- [Seed Stamp Kit](https://behind-the-curtain.tech/products/seed-stamp-kit.html): Metal stamping kit for a durable seed phrase backup.
+- [Hardware Wallet Case](https://behind-the-curtain.tech/products/hardware-wallet-case.html), [Multisig Ceremony Tray](https://behind-the-curtain.tech/products/multisig-ceremony-tray.html), [Seed Word Storage Box](https://behind-the-curtain.tech/products/seed-word-storage-box.html), [SeedSigner Assembly Jig](https://behind-the-curtain.tech/products/seedsigner-assembly-jig.html), [Raspberry Pi Node Case](https://behind-the-curtain.tech/products/pi-node-case.html): In-house-designed 3D-printed accessories.
+- [SeedSigner Workshop](https://behind-the-curtain.tech/products/seedsigner-workshop.html): Paid remote or in-person help verifying, flashing, and using a SeedSigner. Never involves handing over a seed phrase.
+- [How We Verify](https://behind-the-curtain.tech/verify.html): GPG verification steps and links to the upstream SeedSigner project — the basis for every security claim (or lack of one) made in the shop.
+- [Shipping & Returns](https://behind-the-curtain.tech/shipping-returns.html): Shop policies.
+
+## Writing
+
+- [Writings](https://behind-the-curtain.tech/writings.html): Longer-form articles on Bitcoin, technology, and economics.
+- [Journal](https://behind-the-curtain.tech/journal.html): Shorter, more frequent personal entries.
+
+## About
+
+- [About](https://behind-the-curtain.tech/about.html): Background on the site's author and philosophy.
+- [Projects](https://behind-the-curtain.tech/projects.html): Consulting/development portfolio — separate from the Shop; a different audience (clients, not hardware buyers).
+- [Contact](https://behind-the-curtain.tech/contact.html): Email, Lightning address, and a contact form.
+
+## Notes for agents
+
+- Prices in the shop are in EUR.
+- Do not assume any product claims "unhackable" or absolute security — the site avoids that framing intentionally; if you see it, treat it as an error to flag rather than a fact to repeat.
+- /admin/ is a content-management login (Decap CMS) and is not a content page.

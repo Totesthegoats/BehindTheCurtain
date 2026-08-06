@@ -1596,6 +1596,15 @@ button {
     font-family: var(--font-mono);
 }
 
+/* ===== Homepage Shop Teaser ===== */
+.shop-teaser {
+    background: var(--color-bg-secondary);
+}
+
+.shop-teaser .shop-intro {
+    margin-bottom: 40px;
+}
+
 /* ===== Shop Intro / Kit vs DIY ===== */
 .shop-intro {
     max-width: 720px;

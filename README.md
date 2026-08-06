@@ -128,7 +128,8 @@ BTC/
 │   ├── multisig-ceremony-tray.html
 │   ├── seed-storage-box.html
 │   ├── seedsigner-jig.html
-│   └── pi-node-case.html
+│   ├── pi-node-case.html
+│   └── seedsigner-workshop.html
 ├── styles.css              # All site styles (shop styles appended at the end)
 ├── script.js               # Main site JavaScript
 ├── content-loader.js       # Loads content from JSON files
@@ -162,15 +163,16 @@ The shop is plain static HTML — no build step, no framework. Each product is i
 
 1. Create a [Snipcart](https://snipcart.com) account and grab your **public test API key** from the dashboard (Account → API Keys).
 2. In Snipcart's dashboard, connect **Stripe** as the payment gateway (Store Configuration → Payment Methods).
-3. Every shop-facing page (`shop.html`, everything in `products/`, `success.html`, `cancel.html`) has a placeholder:
+3. Set the store's **currency to EUR** (Store Configuration → General → Currency). Every `data-item-price` value in this repo is a plain number entered as euros — Snipcart applies whatever currency is set in the dashboard, the HTML doesn't specify one.
+4. Every shop-facing page (`shop.html`, everything in `products/`, `success.html`, `cancel.html`) has a placeholder:
    ```html
    <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
    ```
    Replace `YOUR_SNIPCART_PUBLIC_API_KEY` with your real key on every one of those pages (a find-and-replace across the repo is the fastest way).
-4. In the Snipcart dashboard, set your **domain** (Store Configuration → Domain & URLs) to your live Cloudflare Pages domain — Snipcart validates orders against the domain configured there.
-5. Set the **confirmation/thank-you URL** to `/success.html`, and point cancelled/abandoned checkouts back to `/cancel.html` if you want that redirect used.
-6. Test with the **test API key** first (orders won't be charged for real). Switch to the **live API key** only once Stripe is fully connected and you've placed a real test order.
-7. Never commit a **secret** API key to this repo — only the public key belongs in the HTML. Secret keys (if you use the Snipcart API directly) belong in Snipcart's dashboard/webhook config, not in this static site.
+5. In the Snipcart dashboard, set your **domain** (Store Configuration → Domain & URLs) to your live Cloudflare Pages domain — Snipcart validates orders against the domain configured there.
+6. Set the **confirmation/thank-you URL** to `/success.html`, and point cancelled/abandoned checkouts back to `/cancel.html` if you want that redirect used.
+7. Test with the **test API key** first (orders won't be charged for real). Switch to the **live API key** only once Stripe is fully connected and you've placed a real test order.
+8. Never commit a **secret** API key to this repo — only the public key belongs in the HTML. Secret keys (if you use the Snipcart API directly) belong in Snipcart's dashboard/webhook config, not in this static site.
 
 ### Future: Bitcoin payments (BTCPay Server)
 
@@ -274,7 +276,8 @@ Before going live with the shop, double check:
 - [ ] Real Snipcart public API key is in place on every shop-facing page (see "Snipcart setup" above)
 - [ ] Snipcart dashboard domain matches your live Cloudflare Pages domain
 - [ ] Stripe is connected in the Snipcart dashboard and a real test order has been placed
-- [ ] Placeholder prices in this repo (SeedSigner Kit $89/$139, ClockChain $199, Seed Stamp Kit $59, 3D-printed accessories $12-$39) have been reviewed and updated to real pricing
+- [ ] Snipcart store currency is set to **EUR** (see step 3 in "Snipcart setup")
+- [ ] Placeholder prices in this repo (SeedSigner Kit €89/€139, SeedSigner Workshop €59/€149, ClockChain €199, Seed Stamp Kit €59, 3D-printed accessories €12-€39) have been reviewed and updated to real pricing
 
 ## Technologies Used
 

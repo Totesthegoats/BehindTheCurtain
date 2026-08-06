@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SeedSigner Workshop | Behind the Curtain</title>
+    <meta name="description" content="One-on-one help setting up, verifying, and using your SeedSigner — remote or in person.">
+    <link rel="stylesheet" href="../styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+    <link rel="preconnect" href="https://cdn.snipcart.com">
+    <link rel="stylesheet" href="https://cdn.snipcart.com/themes/v3.0/default/snipcart.css" />
+</head>
+<body>
+    <div class="cursor-glow"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="../index.html" class="logo">
+                <span class="logo-icon">₿</span>
+                <span class="logo-text">Behind the Curtain</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../shop.html" class="active">Shop</a></li>
+                <li><a href="../about.html">About</a></li>
+                <li><a href="../projects.html">Projects</a></li>
+                <li><a href="../writings.html">Writings</a></li>
+                <li><a href="../journal.html">Journal</a></li>
+                <li><a href="../contact.html" class="nav-cta">Contact</a></li>
+            </ul>
+            <a href="#" class="nav-cart snipcart-checkout" aria-label="Open cart">
+                <span class="cart-icon">🛒</span>
+                <span class="snipcart-items-count">0</span>
+            </a>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="section" style="padding-top: 140px;">
+        <div class="container">
+            <div class="product-hero-grid">
+                <div class="product-gallery">
+                    <div class="product-placeholder-lg">SeedSigner Workshop</div>
+                </div>
+                <div class="product-info">
+                    <span class="product-eyebrow">Workshop / Education</span>
+                    <h1>SeedSigner Workshop</h1>
+                    <p class="lead">One-on-one help unboxing, verifying, flashing, and actually using your SeedSigner — so you understand every step, not just the result. Available remote or in person.</p>
+
+                    <div class="buy-box">
+                        <div class="buy-box-header">
+                            <div>
+                                <h3>Remote Workshop</h3>
+                            </div>
+                            <div class="product-price">€59</div>
+                        </div>
+                        <p class="buy-box-desc">A focused 60-90 minute video call. We download the firmware together, verify its GPG signature, flash the microSD card, and test a first air-gapped signature with a throwaway wallet. Bring your own device and a computer with a webcam.</p>
+                        <div class="buy-box-actions">
+                            <button
+                                class="snipcart-add-item btn btn-primary"
+                                data-item-id="seedsigner-workshop-remote"
+                                data-item-price="59.00"
+                                data-item-url="/products/seedsigner-workshop.html"
+                                data-item-name="SeedSigner Workshop — Remote"
+                                data-item-description="60-90 minute remote video call: verify, flash, and test a SeedSigner together. Scheduled by email after booking."
+                                data-item-image="/images/products/seedsigner-workshop.jpg"
+                            >
+                                Book — €59
+                            </button>
+                            <!--
+                                Future: BTCPay Server "Pay with Bitcoin" button.
+                                See products/seedsigner-kit.html for the full integration comment.
+
+                                <a href="#" class="btn btn-secondary btcpay-button" data-btcpay-store-id="" data-btcpay-item="seedsigner-workshop-remote" data-btcpay-price="59.00" data-btcpay-currency="EUR">
+                                    ⚡ Pay with Bitcoin
+                                </a>
+                            -->
+                        </div>
+                    </div>
+
+                    <div class="buy-box">
+                        <div class="buy-box-header">
+                            <div>
+                                <h3>In-Person Workshop</h3>
+                            </div>
+                            <div class="product-price">From €149</div>
+                        </div>
+                        <p class="buy-box-desc">Everything in the remote workshop, plus hands-on physical assembly if you're building an unassembled kit, and time to set up a multisig if you want one. Availability depends on location — if you're not sure we can make it work, <a href="../contact.html">message us first</a> before booking.</p>
+                        <div class="buy-box-actions">
+                            <button
+                                class="snipcart-add-item btn btn-primary"
+                                data-item-id="seedsigner-workshop-in-person"
+                                data-item-price="149.00"
+                                data-item-url="/products/seedsigner-workshop.html"
+                                data-item-name="SeedSigner Workshop — In-Person"
+                                data-item-description="In-person SeedSigner workshop: assembly, verification, flashing, and first use. Location and scheduling confirmed by email after booking."
+                                data-item-image="/images/products/seedsigner-workshop.jpg"
+                            >
+                                Book — €149
+                            </button>
+                            <!--
+                                Future: BTCPay Server "Pay with Bitcoin" button.
+                                See products/seedsigner-kit.html for the full integration comment.
+
+                                <a href="#" class="btn btn-secondary btcpay-button" data-btcpay-store-id="" data-btcpay-item="seedsigner-workshop-in-person" data-btcpay-price="149.00" data-btcpay-currency="EUR">
+                                    ⚡ Pay with Bitcoin
+                                </a>
+                            -->
+                        </div>
+                        <p class="btcpay-note">Final price and availability for travel-dependent locations are confirmed by email after booking.</p>
+                    </div>
+
+                    <dl class="spec-list">
+                        <div class="spec-row"><dt>Format</dt><dd>Remote (video call) or in-person</dd></div>
+                        <div class="spec-row"><dt>Duration</dt><dd>60-90 min (remote) / half-day (in-person)</dd></div>
+                        <div class="spec-row"><dt>You'll need</dt><dd>Your own SeedSigner (kit or otherwise) + a computer</dd></div>
+                        <div class="spec-row"><dt>Scheduling</dt><dd>Confirmed by email after booking</dd></div>
+                    </dl>
+
+                    <div class="trust-note">
+                        <span class="trust-icon">🔍</span>
+                        <p>We will never ask you for your seed phrase, during a workshop or otherwise — and no legitimate helper ever should. We use a throwaway/test wallet to demonstrate signing, never your real funds.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="product-body-section">
+                <div class="section-header">
+                    <span class="section-tag">What You'll Leave With</span>
+                    <h2>The Point Isn't the Device — It's the Process</h2>
+                </div>
+                <p>Buying a signing device doesn't make you self-sovereign; knowing how to verify, flash, and use it does. This workshop is built around that: by the end, you'll have done the verification steps yourself, with someone checking your work, instead of trusting that you got it right on your own the first time.</p>
+                <ul>
+                    <li>A SeedSigner you verified and flashed yourself, from the official release</li>
+                    <li>A tested first signature, using a throwaway wallet — never real funds during the session</li>
+                    <li>A repeatable process for next time you need to re-flash or verify an update</li>
+                </ul>
+                <p>Full verification steps, independent of this workshop: <a href="../verify.html">How to verify your device →</a></p>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="../index.html" class="logo">
+                        <span class="logo-icon">₿</span>
+                        <span class="logo-text">Behind the Curtain</span>
+                    </a>
+                    <p>Building for the decentralized future.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="../index.html">Home</a></li>
+                            <li><a href="../shop.html">Shop</a></li>
+                            <li><a href="../about.html">About</a></li>
+                            <li><a href="../projects.html">Projects</a></li>
+                            <li><a href="../writings.html">Writings</a></li>
+                            <li><a href="../journal.html">Journal</a></li>
+                            <li><a href="../contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>Shop</h4>
+                        <ul>
+                            <li><a href="../verify.html">How We Verify</a></li>
+                            <li><a href="../shipping-returns.html">Shipping &amp; Returns</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Behind the Curtain. All rights reserved.</p>
+                <p class="footer-quote">Don't trust, verify. ₿</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="../script.js"></script>
+
+    <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
+    <script src="https://cdn.snipcart.com/themes/v3.0/default/snipcart.js"></script>
+</body>
+</html>

@@ -305,6 +305,17 @@ Before going live with the shop, double check:
 - [ ] Stripe is connected in the Snipcart dashboard and a real test order has been placed
 - [ ] Snipcart store currency is set to **EUR** (see step 3 in "Snipcart setup")
 - [ ] Placeholder prices in this repo (SeedSigner Kit €89/€139, SeedSigner Workshop €59/€149, ClockChain €199, Seed Stamp Kit €59, 3D-printed accessories €12-€39) have been reviewed and updated to real pricing
+- [ ] After deploying, add an item to the cart and open checkout, submit the contact form, and log into `/admin` at least once — this confirms the CSP in `_headers` isn't silently blocking any of them (see "Security Headers" below)
+
+## Security Headers
+
+`_headers` at the repo root sets Cloudflare Pages' response headers site-wide (Cloudflare picks this file up automatically — no config needed): HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a `Content-Security-Policy` (CSP) that only allowlists the external hosts this site actually calls — Google Fonts, the Snipcart CDN/app (+ Stripe, since that's the connected gateway), the GitHub API + `raw.githubusercontent.com` (used by `content-loader-v3.js`), and Formspree.
+
+`/admin/*` (Decap CMS) gets its own, deliberately looser `Content-Security-Policy` — it's a large third-party bundle from `unpkg.com` that we don't control the internals of, and it's already gated behind GitHub OAuth and excluded from search via `noindex` + `robots.txt`. Every other header still applies there; only the CSP is overridden.
+
+**If something breaks after deploying** (most likely: Snipcart checkout, since it's the most complex integration), open the browser DevTools Console — a CSP violation shows up as `Refused to ... because it violates the following Content Security Policy directive: "..."` and names the exact blocked URL and directive. Add that host to the matching directive in `_headers` (e.g. add a domain to `connect-src` or `frame-src`) and redeploy — no other code changes needed.
+
+**Adding a new external service later** (analytics, a new payment host, etc.) means adding its domain to the relevant directive(s) in `_headers` the same way — nothing else in the codebase references or duplicates this list.
 
 ## Technologies Used
 

@@ -162,7 +162,7 @@ button {
     height: 40px;
     background: var(--gradient-primary);
     border-radius: var(--radius-md);
-    font-size: 1.25rem;
+    font-size: 0.95rem;
     color: var(--color-bg);
 }
 

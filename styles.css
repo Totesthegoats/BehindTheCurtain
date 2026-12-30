@@ -302,6 +302,7 @@ button {
 }
 
 .hero h1 {
+    text-wrap: balance;
     font-size: clamp(2.5rem, 6vw, 4.5rem);
     font-weight: 700;
     line-height: 1.1;
@@ -358,51 +359,6 @@ button {
 
 .btn-full {
     width: 100%;
-}
-
-.hero-stats {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 32px;
-    padding: 24px;
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-lg);
-}
-
-.stat {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-}
-
-.stat-number {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-primary);
-    font-family: var(--font-mono);
-}
-
-.stat-suffix {
-    font-size: 1.5rem;
-    font-weight: 700;
-    color: var(--color-primary);
-}
-
-.stat-icon {
-    font-size: 1.25rem;
-}
-
-.stat-label {
-    font-size: 0.875rem;
-    color: var(--color-text-secondary);
-}
-
-.stat-divider {
-    width: 1px;
-    height: 40px;
-    background: var(--color-border);
 }
 
 .scroll-indicator {
@@ -1464,16 +1420,6 @@ button {
         display: flex;
     }
 
-    .hero-stats {
-        flex-direction: column;
-        gap: 16px;
-    }
-
-    .stat-divider {
-        width: 100%;
-        height: 1px;
-    }
-
     .about-values {
         grid-template-columns: 1fr;
     }
@@ -1597,25 +1543,7 @@ button {
     font-family: var(--font-mono);
 }
 
-/* ===== Homepage Shop Teaser ===== */
-.shop-teaser {
-    background: var(--color-bg-secondary);
-}
-
-.shop-teaser .shop-intro {
-    margin-bottom: 40px;
-}
-
-/* ===== Shop Intro / Kit vs DIY ===== */
-.shop-intro {
-    max-width: 720px;
-    margin: 0 auto 60px;
-    text-align: center;
-    color: var(--color-text-secondary);
-    font-size: 1.05rem;
-    line-height: 1.7;
-}
-
+/* ===== Trust Banner / Kit vs DIY ===== */
 .trust-banner {
     display: flex;
     align-items: flex-start;
@@ -2563,4 +2491,84 @@ section[id] {
 .article-not-found p {
     color: var(--color-text-secondary);
     margin-bottom: 32px;
+}
+
+/* ===== Home Page ===== */
+.lane-card {
+    display: flex;
+    flex-direction: column;
+}
+
+.lane-card .card-tags {
+    margin-bottom: 24px;
+}
+
+.lane-card .project-link {
+    margin-top: auto;
+}
+
+.case-study-card {
+    display: grid;
+    grid-template-columns: 3fr 2fr;
+    gap: 40px;
+    align-items: center;
+    padding: 40px;
+    background: linear-gradient(135deg, var(--color-surface) 0%, var(--color-bg-tertiary) 100%);
+    border: 1px solid var(--color-primary);
+    border-radius: var(--radius-lg);
+}
+
+.case-study-main h3 {
+    font-size: 1.75rem;
+    line-height: 1.25;
+    margin: 16px 0 12px;
+}
+
+.case-study-main p {
+    color: var(--color-text-secondary);
+    margin-bottom: 20px;
+}
+
+.case-study-card .project-highlights {
+    margin: 0;
+}
+
+.section-more {
+    text-align: center;
+    margin-top: 40px;
+}
+
+.shop-strip {
+    padding: 40px 0;
+    background: var(--color-bg-secondary);
+    border-top: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+}
+
+.shop-strip-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+
+.shop-strip p {
+    color: var(--color-text-secondary);
+}
+
+.shop-strip strong {
+    color: var(--color-text);
+}
+
+@media (max-width: 768px) {
+    .case-study-card {
+        grid-template-columns: 1fr;
+        gap: 24px;
+        padding: 24px;
+    }
+
+    .shop-strip-inner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
 }

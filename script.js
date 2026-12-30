@@ -62,24 +62,6 @@ document.querySelectorAll('a[href^="#"]').forEach(anchor => {
     });
 });
 
-// ===== Animate Stats Counter =====
-const animateCounter = (element, target, suffix = '') => {
-    let current = 0;
-    const increment = target / 50;
-    const duration = 2000;
-    const stepTime = duration / 50;
-
-    const timer = setInterval(() => {
-        current += increment;
-        if (current >= target) {
-            element.textContent = target;
-            clearInterval(timer);
-        } else {
-            element.textContent = Math.floor(current);
-        }
-    }, stepTime);
-};
-
 // ===== Intersection Observer for Animations =====
 const observerOptions = {
     threshold: 0.1,
@@ -90,21 +72,12 @@ const animateOnScroll = new IntersectionObserver((entries) => {
     entries.forEach(entry => {
         if (entry.isIntersecting) {
             entry.target.classList.add('animate-in');
-
-            // Animate stat counters
-            if (entry.target.classList.contains('hero-stats')) {
-                const statNumber = entry.target.querySelector('.stat-number');
-                if (statNumber && !statNumber.classList.contains('counted')) {
-                    statNumber.classList.add('counted');
-                    animateCounter(statNumber, parseInt(statNumber.dataset.target));
-                }
-            }
         }
     });
 }, observerOptions);
 
 // Observe elements for animation
-document.querySelectorAll('.section, .hero-stats, .expertise-card').forEach(el => {
+document.querySelectorAll('.section, .expertise-card').forEach(el => {
     animateOnScroll.observe(el);
 });
 

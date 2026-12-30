@@ -3,7 +3,7 @@
 #
 # Built from a full audit of every external host this site actually loads:
 # Google Fonts, the Snipcart CDN + app (checkout, backed by Stripe), the
-# GitHub API + raw.githubusercontent.com (content-loader-v3.js), and
+# GitHub API + raw.githubusercontent.com (content-loader.js), and
 # Formspree (contact form). If Snipcart/Stripe need one more host at
 # checkout, the browser console will name it in a "Refused to ..." CSP
 # error — add that exact host to the matching directive below, nothing

@@ -100,9 +100,8 @@ This guide will help you deploy your site with Decap CMS (formerly Netlify CMS),
 3. **You're in!** 🎉
 
 ### 4.2 What You Can Do
-- Click "Writings" to create blog posts
-- Click "Journal" for journal entries
-- Click "Projects" to add portfolio items
+- Click "Blog" to write posts
+- Click "Work" to add client work and side builds
 - Use the visual editor (rich text, like Word)
 - Upload images by clicking the image icon
 - Click "Publish" to make content live
@@ -111,11 +110,11 @@ This guide will help you deploy your site with Decap CMS (formerly Netlify CMS),
 
 ## How to Update Content
 
-### Adding a New Article
+### Adding a New Post
 
 1. Go to `yoursite.com/admin`
 2. Log in
-3. Click "Writings" → "New Writings"
+3. Click "Blog" → "New Blog"
 4. Fill in the form:
    - **Title**: Your article title
    - **Publish Date**: When to publish
@@ -125,14 +124,15 @@ This guide will help you deploy your site with Decap CMS (formerly Netlify CMS),
    - **Body**: Write your article (supports formatting!)
    - **Read Time**: e.g., "5 min read"
    - **Featured**: Check if you want it highlighted
+   - **Draft**: Check to hide it until you're ready (preview with `?drafts=1`)
 5. Click "Publish" → "Publish now"
 6. **Done!** Your article is live in seconds
 
-### Adding Images to Projects
+### Adding Images to Work Items
 
-1. Click "Projects" → "New Projects"
+1. Click "Work" → "New Work"
 2. Fill in the details
-3. For **Featured Image**:
+3. For **Image**:
    - Click "Choose an image"
    - Drag and drop or select from computer
    - Image automatically uploads
@@ -142,7 +142,7 @@ This guide will help you deploy your site with Decap CMS (formerly Netlify CMS),
 ### Editing Existing Content
 
 1. Go to admin panel
-2. Click on "Writings", "Journal", or "Projects"
+2. Click on "Blog" or "Work"
 3. Click on any item to edit it
 4. Make your changes
 5. Click "Publish" → "Publish now"
@@ -150,25 +150,6 @@ This guide will help you deploy your site with Decap CMS (formerly Netlify CMS),
 ---
 
 ## Important Notes
-
-### Manifest Files
-When you add new content through the CMS, you'll need to update the manifest.json files manually (for now). After creating content via CMS:
-
-1. Go to your GitHub repository
-2. Navigate to the content folder (e.g., `content/writings/`)
-3. Edit `manifest.json`
-4. Add the new filename to the "files" array
-5. Commit the change
-
-**Example:**
-```json
-{
-  "files": [
-    "2025-01-15-understanding-bitcoin-value.md",
-    "2025-01-20-your-new-article.md"
-  ]
-}
-```
 
 ### Updating HTML Files
 If you need to update HTML, CSS, or JavaScript:
@@ -215,7 +196,7 @@ Want to use your own domain instead of `.netlify.app`?
 
 ### Content not showing on site
 - Check that the markdown file exists in the content folder
-- Make sure the filename is added to the manifest.json
+- Give GitHub's raw file CDN a few minutes to serve the new file
 - Check browser console for errors
 
 ### Images not uploading
@@ -229,8 +210,7 @@ Want to use your own domain instead of `.netlify.app`?
 
 1. **Write content**: Go to `yoursite.com/admin`, create/edit content
 2. **Publish**: Click publish in the CMS
-3. **Update manifest**: Add new filenames to manifest.json (via GitHub)
-4. **Done**: Changes are live!
+3. **Done**: The site lists new files through the GitHub API, so no manifest or deploy step is needed
 
 ---
 

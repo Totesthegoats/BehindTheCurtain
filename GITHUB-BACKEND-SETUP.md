@@ -143,9 +143,8 @@ Still in Netlify settings:
 ### 4.3 Success!
 
 You should now see the Decap CMS interface with:
-- **Writings** collection
-- **Journal** collection
-- **Projects** collection
+- **Blog** collection
+- **Work** collection
 
 🎉 **You're in!**
 
@@ -153,10 +152,10 @@ You should now see the Decap CMS interface with:
 
 ## Using Your CMS
 
-### Create a New Article
+### Create a New Post
 
-1. Click **"Writings"** in the sidebar
-2. Click **"New Writings"**
+1. Click **"Blog"** in the sidebar
+2. Click **"New Blog"**
 3. Fill out the form
 4. Click **"Publish"** → **"Publish now"**
 5. Changes are automatically saved to GitHub and deployed!

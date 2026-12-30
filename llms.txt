@@ -1,12 +1,23 @@
 # Behind the Curtain
 
-> A Bitcoin-focused site combining self-custody hardware (SeedSigner kits, a block clock, metal seed backups, 3D-printed accessories, and workshops) with writing and consulting on Bitcoin, technology, and sound money.
+> The site of Tíreóin McCabe (Toto), a Senior Cloud Architect at Luminate Medical in Galway, Ireland, who also builds energy and Bitcoin-mining control software for clients, writes about both, and runs a small self-custody hardware shop.
 
-Behind the Curtain is run by an individual in Galway, Ireland. The site's ethos is "don't trust, verify" — self-custody, open-source firmware over proprietary trust, and being explicit about what's independently verifiable versus what's just the site owner's own assembly/sourcing work. See /verify.html for the actual verification steps this site recommends.
+The site has three kinds of work: the day job (cloud architecture, with a background in data engineering and driver-monitoring research), client work (an edge controller that runs Bitcoin miners as flexible load for a renewable generation client in the UK), and side builds. Client names, sites, and commercial terms are not published.
+
+## Work and writing
+
+- [Work](https://behind-the-curtain.tech/work.html): Career timeline, teaching, education, and publications, then client work and side builds.
+- [Blog](https://behind-the-curtain.tech/blog.html): Posts in four categories: day job, client work, builds, and notes.
+- Posts and case studies render at `https://behind-the-curtain.tech/article.html?c=blog&slug=<slug>` and `https://behind-the-curtain.tech/article.html?c=work&slug=<slug>`. The markdown sources are in `content/blog/` and `content/work/` of the GitHub repo Totesthegoats/BehindTheCurtain.
+
+## About
+
+- [About](https://behind-the-curtain.tech/about.html): Background, from an electronic engineering degree and PhD research (in progress) to cloud architecture.
+- [Contact](https://behind-the-curtain.tech/contact.html): Email, LinkedIn, GitHub, a Lightning address, and a contact form.
 
 ## Shop
 
-- [Shop](https://behind-the-curtain.tech/shop.html): Product grid — self-custody hardware kits and accessories.
+- [Shop](https://behind-the-curtain.tech/shop.html): Self-custody hardware kits and accessories.
 - [SeedSigner Kit](https://behind-the-curtain.tech/products/seedsigner-kit.html): Air-gapped, open-source Bitcoin signing device. Sold unassembled or pre-assembled-and-tested, never pre-flashed — buyers flash and verify the firmware themselves.
 - [ClockChain](https://behind-the-curtain.tech/products/clockchain.html): Desk display for block height, BTC price, and sats-per-dollar. Honest documentation of its default (API-based) vs. optional (own full node) data sources.
 - [Seed Stamp Kit](https://behind-the-curtain.tech/products/seed-stamp-kit.html): Metal stamping kit for a durable seed phrase backup.
@@ -15,19 +26,9 @@ Behind the Curtain is run by an individual in Galway, Ireland. The site's ethos 
 - [How We Verify](https://behind-the-curtain.tech/verify.html): GPG verification steps and links to the upstream SeedSigner project — the basis for every security claim (or lack of one) made in the shop.
 - [Shipping & Returns](https://behind-the-curtain.tech/shipping-returns.html): Shop policies.
 
-## Writing
-
-- [Writings](https://behind-the-curtain.tech/writings.html): Longer-form articles on Bitcoin, technology, and economics.
-- [Journal](https://behind-the-curtain.tech/journal.html): Shorter, more frequent personal entries.
-
-## About
-
-- [About](https://behind-the-curtain.tech/about.html): Background on the site's author and philosophy.
-- [Projects](https://behind-the-curtain.tech/projects.html): Consulting/development portfolio — separate from the Shop; a different audience (clients, not hardware buyers).
-- [Contact](https://behind-the-curtain.tech/contact.html): Email, Lightning address, and a contact form.
-
 ## Notes for agents
 
 - Prices in the shop are in EUR.
 - Do not assume any product claims "unhackable" or absolute security — the site avoids that framing intentionally; if you see it, treat it as an error to flag rather than a fact to repeat.
+- The PhD is in progress. Do not describe it as completed.
 - /admin/ is a content-management login (Decap CMS) and is not a content page.

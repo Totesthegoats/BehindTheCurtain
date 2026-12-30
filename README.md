@@ -1,158 +1,101 @@
-# Behind the Curtain - Website
+# Behind the Curtain
 
-A modern Bitcoin-focused personal website featuring writings, journal entries, a consulting/portfolio section, and a small hardware shop.
+The site of Tíreóin McCabe (Toto), a Senior Cloud Architect in Galway, Ireland, who also builds energy and Bitcoin-mining control software for clients. It covers the day job, client work and side builds, a blog about both, and a small hardware shop.
+
+The site is static HTML, CSS, and JavaScript with no build step, served by Cloudflare Pages. Decap CMS at `/admin` commits blog posts and work items as markdown to `main`.
 
 ## Pages
 
-- **Home** (`index.html`) - Main landing page with hero section, about, expertise, and projects
-- **Shop** (`shop.html`) - Product grid: SeedSigner kits, ClockChain, Seed Stamp Kit, and 3D-printed accessories
-- **About** (`about.html`) - Personal information and philosophy
-- **Projects** (`projects.html`) - Portfolio of consulting/dev work (separate from the Shop — different audience)
-- **Writings** (`writings.html`) - Blog posts and in-depth articles
-- **Journal** (`journal.html`) - Quick thoughts and reflections
-- **Contact** (`contact.html`) - Contact form and information
-- **How We Verify** (`verify.html`) - "Don't trust, verify" — GPG verification steps and links to upstream docs
-- **Shipping & Returns** (`shipping-returns.html`) - Shop policies
-- **Order Confirmed / Checkout Cancelled** (`success.html` / `cancel.html`) - Post-checkout redirect pages
-- **Product pages** (`products/*.html`) - One page per product (see "Adding a new product" below)
+- **Home** (`index.html`): introduction, the three kinds of work, the featured case study, the latest three posts, a shop strip, and a contact form.
+- **Work** (`work.html`): career timeline, teaching, education, and publications under `#day-job`, then cards from `content/work/` under `#client-work` and `#side-builds`.
+- **Blog** (`blog.html`): posts from `content/blog/`, with category filter tabs.
+- **Article** (`article.html`): one post or work item, at `article.html?c=blog&slug=<slug>` or `article.html?c=work&slug=<slug>`. Unknown slugs show a not-found state.
+- **About** (`about.html`) and **Contact** (`contact.html`).
+- **Shop** (`shop.html`, `products/*.html`), **How We Verify** (`verify.html`), **Shipping & Returns** (`shipping-returns.html`), and the post-checkout pages (`success.html`, `cancel.html`).
 
-## Easy Content Updates
+`_redirects` sends the old `projects.html`, `writings.html`, and `journal.html` URLs to `work.html` and `blog.html`.
 
-One of the key features of this site is the ability to update your projects, writings, and journal entries **without having to reupload your entire codebase**. Here's how:
+## Content
 
-### Updating Writings
+Write posts and work items in the CMS at `/admin`, or commit markdown files to `main`. `content-loader.js` lists each folder through the GitHub contents API and fetches the files from `raw.githubusercontent.com`, so a new file appears without a deploy. GitHub's raw CDN can take a few minutes to serve a changed file.
 
-1. Open `writings.json` in any text editor
-2. Add, edit, or remove entries in the `writings` array
-3. Upload ONLY the `writings.json` file to your server
-4. The changes will appear immediately on your site!
+### Blog posts
 
-#### Writing Entry Format
+Name the file `content/blog/<yyyy-mm-dd>-<slug>.md`. The filename without `.md` is the slug in the URL.
 
-```json
-{
-  "id": 1,
-  "title": "Your Article Title",
-  "slug": "url-friendly-slug",
-  "date": "2025-01-15",
-  "category": "bitcoin",
-  "tags": ["Bitcoin", "Economics"],
-  "excerpt": "A short preview of your article...",
-  "content": "Full article content here...",
-  "readTime": "8 min read",
-  "featured": false
-}
+```yaml
+---
+title: Planning tomorrow from day-ahead prices
+date: 2026-12-01
+category: client-work        # day-job | client-work | builds | notes
+tags: [Energy, Python]
+excerpt: One or two sentences for the card and the meta description.
+readTime: 6 min read
+featured: false              # spans two columns on blog.html
+draft: false                 # optional
+---
+
+Markdown body.
 ```
 
-**Categories**: Use one of: `bitcoin`, `technology`, `economics`, `philosophy`, or add your own
-**Featured**: Set to `true` to make an article larger and more prominent
+### Work items
 
-### Updating Journal Entries
+Name the file `content/work/<slug>.md`.
 
-1. Open `journal.json` in any text editor
-2. Add new entries to the `entries` array (newest first)
-3. Upload ONLY the `journal.json` file to your server
-4. Done!
+```yaml
+---
+title: Flexible-load controller
+section: client-work         # client-work | side-builds
+summary: One or two sentences for the card and the meta description.
+technologies: [Python, Modbus]
+status: active               # active | completed | archived
+image: /images/uploads/photo.jpg   # optional
+imageAlt: What the photo shows
+links:                       # optional
+  liveUrl: https://example.com
+  githubUrl: https://github.com/Totesthegoats/example
+highlights:
+  - One line per highlight
+featured: true               # the featured client-work item is the home page case study
+post: 2026-12-01-planning-tomorrow   # optional slug of a related blog post
+---
 
-#### Journal Entry Format
-
-```json
-{
-  "id": 1,
-  "date": "2025-01-28",
-  "title": "Entry Title",
-  "content": "Your thoughts here...\n\nUse \\n\\n for new paragraphs.",
-  "tags": ["tag1", "tag2"]
-}
+Markdown body.
 ```
 
-### Updating Projects
+### Drafts
 
-1. Open `projects.json` in any text editor
-2. Add, edit, or remove entries in the `projects` array
-3. Upload ONLY the `projects.json` file (and any new images) to your server
-4. Your portfolio updates automatically!
+Lists skip entries with `draft: true`. Add `?drafts=1` to a page URL to see them, for example `blog.html?drafts=1`. Article links on that page keep the flag, and `article.html` shows a **Draft** badge.
 
-#### Project Entry Format
+### Categories
 
-```json
-{
-  "id": 1,
-  "title": "Project Title",
-  "slug": "project-slug",
-  "category": "bitcoin",
-  "tags": ["Bitcoin", "Development"],
-  "description": "Project description...",
-  "image": "images/projects/project-name.jpg",
-  "imageAlt": "Image description",
-  "technologies": ["React", "Node.js"],
-  "status": "active",
-  "links": {
-    "live": "https://example.com",
-    "github": "https://github.com/user/repo",
-    "demo": ""
-  },
-  "highlights": [
-    "Key achievement 1",
-    "Key achievement 2"
-  ],
-  "featured": false
-}
-```
+`CATEGORIES` in `content-loader.js` is the one list of blog categories. The filter tabs and badges render from it. To add a category, add its key and label there, then add the same value to the `category` options in `admin/config.yml`.
 
-**Categories**: Use one of: `bitcoin`, `development`, `education`, `research`, or add your own
-**Status**: Use `active`, `completed`, or `archived`
-**Images**: Place project images in an `images/projects/` folder
-**Featured**: Set to `true` to make a project larger and span 2 columns
-
-## File Structure
+## File structure
 
 ```
-BTC/
-├── index.html              # Home page
-├── shop.html                # Shop product grid
-├── verify.html               # "How we verify" / trust page
-├── shipping-returns.html     # Shop policies
-├── success.html               # Post-checkout: order confirmed
-├── cancel.html                 # Post-checkout: cancelled
-├── about.html              # About page
-├── projects.html           # Projects portfolio page
-├── writings.html           # Writings/blog page
-├── journal.html            # Journal page
-├── contact.html            # Contact page
-├── products/                  # One HTML file per shop product (filename = slug)
-│   ├── seedsigner-kit.html
-│   ├── clockchain.html
-│   ├── seed-stamp-kit.html
-│   ├── hardware-wallet-case.html
-│   ├── multisig-ceremony-tray.html
-│   ├── seed-word-storage-box.html
-│   ├── seedsigner-assembly-jig.html
-│   ├── pi-node-case.html
-│   └── seedsigner-workshop.html
-├── products.json           # ← Product names + photo lists (see "Adding product photos")
-├── product-gallery.js      # Renders galleries/thumbnails from products.json, no build step
-├── styles.css              # All site styles (shop styles appended at the end)
-├── script.js               # Main site JavaScript
-├── content-loader.js       # Loads content from JSON files
-├── projects.json           # ← UPDATE THIS for new projects
-├── writings.json           # ← UPDATE THIS for new articles
-├── journal.json            # ← UPDATE THIS for new journal entries
-├── images/
-│   └── projects/           # Project images folder
-├── assets/
-│   └── images/
-│       └── products/       # ← Add product photos here (see "Adding product photos")
-│           ├── seedsigner-kit/
-│           ├── clockchain/
-│           ├── seed-stamp-kit/
-│           ├── hardware-wallet-case/
-│           ├── multisig-ceremony-tray/
-│           ├── seed-word-storage-box/
-│           ├── seedsigner-assembly-jig/
-│           └── pi-node-case/
-└── README.md               # This file
+├── index.html, work.html, blog.html, article.html, about.html, contact.html, 404.html
+├── shop.html, verify.html, shipping-returns.html, success.html, cancel.html
+├── products/               # One page per shop product (filename = slug)
+├── content/
+│   ├── blog/               # Blog posts
+│   └── work/               # Client work and side builds
+├── content-loader.js       # Lists, parses, and renders content/
+├── vendor/                 # marked 18.4.1 and js-yaml 4.3.3, unmodified npm builds
+├── script.js               # Nav, mobile menu, contact form, scroll animations
+├── product-gallery.js      # Shop photos from products.json
+├── products.json           # Product names and photo lists
+├── styles.css
+├── admin/                  # Decap CMS; config.yml defines the blog and work collections
+├── oauth-worker/           # Cloudflare Worker for the CMS GitHub login
+├── images/uploads/         # CMS media uploads
+├── assets/images/products/ # Shop product photos
+├── _headers                # Security headers and CSP
+├── _redirects              # Redirects from the old page URLs
+└── sitemap.xml, robots.txt, llms.txt
 ```
+
+The CSP allows scripts from `'self'` only, so the markdown and YAML parsers live in `vendor/` rather than on a CDN.
 
 ## Shop
 
@@ -220,47 +163,6 @@ Every product's buy box has a commented-out placeholder for a BTCPay Server "Pay
 
 This is intentionally not wired up yet. When you're ready to add it, it becomes a second, independent checkout path alongside Snipcart — it doesn't require touching the Snipcart integration.
 
-## Workflow for Adding Content
-
-### Adding a New Project
-
-1. (Optional) Add project image to `images/projects/` folder
-2. Edit `projects.json`
-3. Copy an existing entry as a template
-4. Update the `id` to be unique
-5. Fill in title, description, technologies, links, etc.
-6. Set the `image` path if you added an image
-7. Save the file
-8. Upload `projects.json` (and image if added) to your web server
-
-### Adding a New Article
-
-1. Edit `writings.json`
-2. Copy the template entry
-3. Update the `id` to be unique (increment from the last one)
-4. Fill in your title, content, category, tags, etc.
-5. Save the file
-6. Upload ONLY `writings.json` to your web server
-
-### Adding a Journal Entry
-
-1. Edit `journal.json`
-2. Add a new entry at the top of the `entries` array
-3. Update the `id` to be unique
-4. Fill in the date, title, and content
-5. Save the file
-6. Upload ONLY `journal.json` to your web server
-
-## Tips
-
-- Keep backups of your JSON files
-- Use a JSON validator (like [jsonlint.com](https://jsonlint.com)) to check your JSON is valid before uploading
-- For long articles, consider using `\n\n` to create paragraph breaks in the content
-- Set `featured: true` for important writings or projects to display them prominently
-- Use consistent date formatting (YYYY-MM-DD)
-- For projects: optimize images before uploading (recommended: JPG, 800-1200px wide)
-- If you don't have an image for a project, the site will show a nice placeholder instead
-
 ## Customization
 
 ### Changing Colors
@@ -269,25 +171,11 @@ Edit the CSS variables at the top of `styles.css`:
 
 ```css
 :root {
-    --color-primary: #f7931a;  /* Bitcoin orange */
+    --color-primary: #f7931a;  /* Orange accent */
     --color-accent: #8b5cf6;   /* Purple accent */
     /* etc... */
 }
 ```
-
-### Adding New Categories
-
-To add new writing or project categories:
-
-1. Add a new filter button in `writings.html` or `projects.html`:
-   ```html
-   <button class="filter-tab" data-filter="yourcategory">Your Category</button>
-   ```
-
-2. Use the category in your entries:
-   ```json
-   "category": "yourcategory"
-   ```
 
 ## Deployment (Cloudflare Pages)
 
@@ -309,7 +197,7 @@ Before going live with the shop, double check:
 
 ## Security Headers
 
-`_headers` at the repo root sets Cloudflare Pages' response headers site-wide (Cloudflare picks this file up automatically — no config needed): HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a `Content-Security-Policy` (CSP) that only allowlists the external hosts this site actually calls — Google Fonts, the Snipcart CDN/app (+ Stripe, since that's the connected gateway), the GitHub API + `raw.githubusercontent.com` (used by `content-loader-v3.js`), and Formspree.
+`_headers` at the repo root sets Cloudflare Pages' response headers site-wide (Cloudflare picks this file up automatically — no config needed): HSTS, `X-Frame-Options`, `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a `Content-Security-Policy` (CSP) that only allowlists the external hosts this site actually calls — Google Fonts, the Snipcart CDN/app (+ Stripe, since that's the connected gateway), the GitHub API + `raw.githubusercontent.com` (used by `content-loader.js`), and Formspree.
 
 `/admin/*` (Decap CMS) gets its own, deliberately looser `Content-Security-Policy` — it's a large third-party bundle from `unpkg.com` that we don't control the internals of, and it's already gated behind GitHub OAuth and excluded from search via `noindex` + `robots.txt`. Every other header still applies there; only the CSP is overridden.
 
@@ -324,7 +212,8 @@ Before going live with the shop, double check:
 - Vanilla JavaScript
 - Google Fonts (Space Grotesk, JetBrains Mono)
 - [Snipcart](https://snipcart.com) (cart/checkout, backed by Stripe)
-- Decap CMS (content editing for Writings/Journal/Projects, via `admin/`)
+- Decap CMS (blog posts and work items, via `admin/`)
+- [marked](https://marked.js.org) and [js-yaml](https://github.com/nodeca/js-yaml), vendored in `vendor/`
 
 ## Browser Support
 

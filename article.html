@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Journal | Behind the Curtain</title>
-    <meta name="description" content="Personal reflections, quick thoughts, and updates on my journey.">
+    <title>Behind the Curtain</title>
+    <meta name="description" content="A post or case study from Behind the Curtain.">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,16 +16,15 @@
     <nav class="navbar">
         <div class="nav-container">
             <a href="index.html" class="logo">
-                <span class="logo-icon">₿</span>
+                <span class="logo-icon">BtC</span>
                 <span class="logo-text">Behind the Curtain</span>
             </a>
             <ul class="nav-links">
                 <li><a href="index.html">Home</a></li>
-                <li><a href="shop.html">Shop</a></li>
+                <li><a href="work.html">Work</a></li>
+                <li><a href="blog.html">Blog</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="projects.html">Projects</a></li>
-                <li><a href="writings.html">Writings</a></li>
-                <li><a href="journal.html" class="active">Journal</a></li>
+                <li><a href="shop.html">Shop</a></li>
                 <li><a href="contact.html" class="nav-cta">Contact</a></li>
             </ul>
             <button class="mobile-menu-btn" aria-label="Toggle menu">
@@ -36,67 +35,60 @@
         </div>
     </nav>
 
-    <section class="section page-header">
+    <main class="section article-page">
         <div class="container">
-            <div class="hero-badge">
-                <span class="pulse"></span>
-                Journal
-            </div>
-            <h1>Thoughts & <span class="gradient-text">Reflections</span></h1>
-            <p class="hero-subtitle">A personal log of ideas, learnings, and observations along the way.</p>
-        </div>
-    </section>
-
-    <section class="section journal">
-        <div class="container">
-            <div id="journal-container" class="journal-entries">
-                <!-- Content will be loaded dynamically from journal.json -->
-                <div class="loading">Loading journal entries...</div>
+            <div class="article">
+                <a id="article-back" class="article-back" href="blog.html">← Back to the blog</a>
+                <article id="article">
+                    <div class="loading">Loading...</div>
+                </article>
             </div>
         </div>
-    </section>
+    </main>
 
     <footer class="footer">
         <div class="container">
             <div class="footer-content">
                 <div class="footer-brand">
                     <a href="index.html" class="logo">
-                        <span class="logo-icon">₿</span>
+                        <span class="logo-icon">BtC</span>
                         <span class="logo-text">Behind the Curtain</span>
                     </a>
-                    <p>Building for the decentralized future.</p>
+                    <p>Cloud architecture, energy software and builds, from Galway.</p>
                 </div>
                 <div class="footer-links">
                     <div class="footer-col">
                         <h4>Navigation</h4>
                         <ul>
                             <li><a href="index.html">Home</a></li>
-                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="work.html">Work</a></li>
+                            <li><a href="blog.html">Blog</a></li>
                             <li><a href="about.html">About</a></li>
-                            <li><a href="projects.html">Projects</a></li>
-                            <li><a href="writings.html">Writings</a></li>
-                            <li><a href="journal.html">Journal</a></li>
+                            <li><a href="shop.html">Shop</a></li>
                             <li><a href="contact.html">Contact</a></li>
                         </ul>
                     </div>
                     <div class="footer-col">
-                        <h4>Resources</h4>
+                        <h4>More</h4>
                         <ul>
-                            <li><a href="writings.html">Blog</a></li>
-                            <li><a href="journal.html">Journal</a></li>
-                            <!-- <li><a href="#">Newsletter</a></li> -->
+                            <li><a href="https://www.linkedin.com/in/tireoin-mc-cabe-a6930264/" target="_blank" rel="noopener">LinkedIn</a></li>
+                            <li><a href="https://github.com/Totesthegoats" target="_blank" rel="noopener">GitHub</a></li>
+                            <li><a href="verify.html">How We Verify</a></li>
+                            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
                         </ul>
                     </div>
                 </div>
             </div>
             <div class="footer-bottom">
                 <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
-                <p class="footer-quote">Don't trust, verify. ₿</p>
+                <p class="footer-quote">Galway, Ireland</p>
             </div>
         </div>
     </footer>
 
     <script src="script.js"></script>
-    <script src="content-loader-v3.js"></script>
+    <script src="vendor/js-yaml.min.js"></script>
+    <script src="vendor/marked.min.js"></script>
+    <script src="content-loader.js"></script>
 </body>
 </html>

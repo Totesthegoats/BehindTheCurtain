@@ -1,0 +1,6 @@
+/projects.html /work.html 301
+/writings.html /blog.html 301
+/journal.html /blog.html 301
+/projects /work 301
+/writings /blog 301
+/journal /blog 301

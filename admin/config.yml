@@ -5,62 +5,63 @@ backend:
   base_url: https://btc-oauth.totesthegoats.workers.dev
   auth_endpoint: /callback
 
-media_folder: "images/uploads"
-public_folder: "/images/uploads"
-
 # For local development/testing
 # local_backend: true
 
-media_folder: "images/uploads" # Where uploaded images will be stored
-public_folder: "/images/uploads" # The public path to the media folder
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
 
 collections:
-  # Writings Collection
-  - name: "writings"
-    label: "Writings"
-    folder: "content/writings"
+  # Category values must match CATEGORIES in content-loader.js.
+  - name: "blog"
+    label: "Blog"
+    folder: "content/blog"
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Publish Date", name: "date", widget: "datetime" }
-      - { label: "Category", name: "category", widget: "select", options: ["bitcoin", "technology", "economics", "philosophy"] }
-      - { label: "Tags", name: "tags", widget: "list", default: ["Bitcoin"] }
+      - { label: "Publish Date", name: "date", widget: "datetime", format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - label: "Category"
+        name: "category"
+        widget: "select"
+        options:
+          - { label: "Day job", value: "day-job" }
+          - { label: "Client work", value: "client-work" }
+          - { label: "Builds", value: "builds" }
+          - { label: "Notes", value: "notes" }
+      - { label: "Tags", name: "tags", widget: "list", required: false }
       - { label: "Excerpt", name: "excerpt", widget: "text" }
-      - { label: "Body", name: "body", widget: "markdown" }
       - { label: "Read Time", name: "readTime", widget: "string", default: "5 min read" }
       - { label: "Featured", name: "featured", widget: "boolean", default: false }
-
-  # Journal Collection
-  - name: "journal"
-    label: "Journal"
-    folder: "content/journal"
-    create: true
-    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
-    fields:
-      - { label: "Title", name: "title", widget: "string" }
-      - { label: "Date", name: "date", widget: "datetime" }
+      - { label: "Draft", name: "draft", widget: "boolean", default: false, required: false, hint: "Drafts are hidden unless the page URL has ?drafts=1" }
       - { label: "Body", name: "body", widget: "markdown" }
-      - { label: "Tags", name: "tags", widget: "list", required: false }
 
-  # Projects Collection
-  - name: "projects"
-    label: "Projects"
-    folder: "content/projects"
+  - name: "work"
+    label: "Work"
+    folder: "content/work"
     create: true
     slug: "{{slug}}"
     fields:
       - { label: "Title", name: "title", widget: "string" }
-      - { label: "Category", name: "category", widget: "select", options: ["bitcoin", "development", "education", "research"] }
-      - { label: "Description", name: "description", widget: "text" }
-      - { label: "Featured Image", name: "image", widget: "image", required: false }
-      - { label: "Image Alt Text", name: "imageAlt", widget: "string", required: false }
-      - { label: "Technologies", name: "technologies", widget: "list", default: ["Bitcoin"] }
+      - label: "Section"
+        name: "section"
+        widget: "select"
+        options:
+          - { label: "Client work", value: "client-work" }
+          - { label: "Side builds", value: "side-builds" }
+      - { label: "Summary", name: "summary", widget: "text" }
+      - { label: "Technologies", name: "technologies", widget: "list" }
       - { label: "Status", name: "status", widget: "select", options: ["active", "completed", "archived"], default: "active" }
-      - { label: "Tags", name: "tags", widget: "list" }
+      - { label: "Image", name: "image", widget: "image", required: false }
+      - { label: "Image Alt Text", name: "imageAlt", widget: "string", required: false }
+      - label: "Links"
+        name: "links"
+        widget: "object"
+        required: false
+        fields:
+          - { label: "Live URL", name: "liveUrl", widget: "string", required: false }
+          - { label: "GitHub URL", name: "githubUrl", widget: "string", required: false }
       - { label: "Highlights", name: "highlights", widget: "list", required: false }
-      - { label: "Live URL", name: "liveUrl", widget: "string", required: false }
-      - { label: "GitHub URL", name: "githubUrl", widget: "string", required: false }
-      - { label: "Demo URL", name: "demoUrl", widget: "string", required: false }
-      - { label: "Featured", name: "featured", widget: "boolean", default: false }
-      - { label: "Full Description", name: "body", widget: "markdown", required: false }
+      - { label: "Featured", name: "featured", widget: "boolean", default: false, hint: "The featured client-work item is the case study on the home page" }
+      - { label: "Related Post", name: "post", widget: "string", required: false, hint: "Blog filename without .md, for example 2026-01-15-my-post" }
+      - { label: "Body", name: "body", widget: "markdown", required: false }

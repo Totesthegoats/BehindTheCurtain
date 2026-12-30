@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Work | Behind the Curtain</title>
+    <meta name="description" content="The work of Tíreóin McCabe (Toto): Senior Cloud Architect at Luminate Medical, control software for a renewable generation client, and side builds. Career, research, and publications.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="cursor-glow"></div>
+
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">BtC</span>
+                <span class="logo-text">Behind the Curtain</span>
+            </a>
+            <ul class="nav-links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="work.html" class="active">Work</a></li>
+                <li><a href="blog.html">Blog</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="shop.html">Shop</a></li>
+                <li><a href="contact.html" class="nav-cta">Contact</a></li>
+            </ul>
+            <button class="mobile-menu-btn" aria-label="Toggle menu">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </div>
+    </nav>
+
+    <section class="section page-header">
+        <div class="container">
+            <div class="hero-badge">
+                <span class="pulse"></span>
+                Work
+            </div>
+            <h1>Day Job, Client Work <span class="gradient-text">and Builds</span></h1>
+            <p class="hero-subtitle">Cloud architecture by day, energy and mining controls for clients, and hardware projects on the side.</p>
+            <div class="filter-tabs work-jump">
+                <a class="filter-tab" href="#day-job">Day job</a>
+                <a class="filter-tab" href="#client-work">Client work</a>
+                <a class="filter-tab" href="#side-builds">Side builds</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="day-job" class="section">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Day job</span>
+                <h2>Career</h2>
+            </div>
+
+            <ol class="timeline">
+                <li class="timeline-item">
+                    <span class="timeline-date">September 2026 – Present</span>
+                    <h3>Senior Cloud Architect</h3>
+                    <p class="timeline-org">Luminate Medical, Galway</p>
+                    <p>I design and look after the company's cloud architecture.</p>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">May 2024 – September 2026</span>
+                    <h3>Sensor, Data and Cloud Engineering</h3>
+                    <p class="timeline-org">N-Pro Headgear</p>
+                    <ul class="project-highlights">
+                        <li>Next-generation sensor design.</li>
+                        <li>Data science.</li>
+                        <li>Cloud infrastructure.</li>
+                    </ul>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">May 2021 – April 2024</span>
+                    <h3>Data Manager</h3>
+                    <p class="timeline-org">Machine Eye Technologies</p>
+                    <ul class="project-highlights">
+                        <li>Led a small team of developers.</li>
+                        <li>Built the data pipeline from edge devices to AWS (S3, EC2, Lambda, DynamoDB) over 4G/5G and MQTT.</li>
+                        <li>Anonymised the data that left the devices.</li>
+                        <li>Built dashboards in Python and Plotly, and worked on OpenCV algorithms.</li>
+                        <li>Wrote grant applications.</li>
+                    </ul>
+                </li>
+                <li class="timeline-item">
+                    <span class="timeline-date">2016 – in progress</span>
+                    <h3>PhD Candidate (in progress)</h3>
+                    <p class="timeline-org">Connacht Automotive Research Group, NUI Galway</p>
+                    <p>MODA project: monitoring drivers and passengers in autonomous and semi-autonomous vehicles.</p>
+                    <ul class="project-highlights">
+                        <li>Led sensor integration in a test vehicle (MQTT, Bluetooth, CAN bus, RTMaps).</li>
+                        <li>Used machine learning on physiological and vehicle-dynamics data to detect driver stress and motion sickness (random forest, mRMR feature selection, linear mixed models).</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <div class="expertise-grid lanes-grid">
+                <div class="expertise-card">
+                    <h3>Teaching</h3>
+                    <ul class="project-highlights">
+                        <li>Youth Academy "Exploring Electronics", NUI Galway, 2017–2020.</li>
+                        <li>EI150 Engineering Design: Arduino projects for 250 first-year students, NUI Galway, 2018.</li>
+                    </ul>
+                </div>
+                <div class="expertise-card">
+                    <h3>Education</h3>
+                    <ul class="project-highlights">
+                        <li>B.Eng Electrical and Electronic Engineering, NUI Galway, 2015. First Class Honours.</li>
+                        <li>PhD candidate (in progress) in driver monitoring, NUI Galway, from 2016.</li>
+                    </ul>
+                </div>
+                <div class="expertise-card">
+                    <h3>Publications</h3>
+                    <ul class="project-highlights">
+                        <li>"The effect of Heart Rate on Driving Style". Bioengineering in Ireland, 2020.</li>
+                        <li>"Towards a Reduction in Driver Monitoring Sensors to Detect Stressful Driving Scenarios". IEEE Access, submitted 2022.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="client-work" class="section projects-page">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Client work</span>
+                <h2>Energy and Mining Controls</h2>
+                <p class="section-lead">Control software for a renewable generation client in the UK: an edge controller that runs Bitcoin miners as flexible load.</p>
+            </div>
+            <div class="projects-grid" data-work-section="client-work">
+                <div class="loading">Loading...</div>
+            </div>
+        </div>
+    </section>
+
+    <section id="side-builds" class="section projects-page">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Builds</span>
+                <h2>Side Builds</h2>
+                <p class="section-lead">Hardware and software I make for myself. Some of it ends up in the <a href="shop.html">shop</a>.</p>
+            </div>
+            <div class="projects-grid" data-work-section="side-builds">
+                <div class="loading">Loading...</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section cta-section">
+        <div class="container">
+            <div class="cta-box">
+                <h2>Have a Project in Mind?</h2>
+                <p>Cloud architecture, edge-to-cloud data, or energy and mining controls. Tell me what you're working on.</p>
+                <a href="contact.html" class="btn btn-primary">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <a href="index.html" class="logo">
+                        <span class="logo-icon">BtC</span>
+                        <span class="logo-text">Behind the Curtain</span>
+                    </a>
+                    <p>Cloud architecture, energy software and builds, from Galway.</p>
+                </div>
+                <div class="footer-links">
+                    <div class="footer-col">
+                        <h4>Navigation</h4>
+                        <ul>
+                            <li><a href="index.html">Home</a></li>
+                            <li><a href="work.html">Work</a></li>
+                            <li><a href="blog.html">Blog</a></li>
+                            <li><a href="about.html">About</a></li>
+                            <li><a href="shop.html">Shop</a></li>
+                            <li><a href="contact.html">Contact</a></li>
+                        </ul>
+                    </div>
+                    <div class="footer-col">
+                        <h4>More</h4>
+                        <ul>
+                            <li><a href="https://www.linkedin.com/in/tireoin-mc-cabe-a6930264/" target="_blank" rel="noopener">LinkedIn</a></li>
+                            <li><a href="https://github.com/Totesthegoats" target="_blank" rel="noopener">GitHub</a></li>
+                            <li><a href="verify.html">How We Verify</a></li>
+                            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; <span id="copyright-year">2026</span> Behind the Curtain. All rights reserved.</p>
+                <p class="footer-quote">Galway, Ireland</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="vendor/js-yaml.min.js"></script>
+    <script src="content-loader.js"></script>
+</body>
+</html>

@@ -104,7 +104,7 @@ const animateOnScroll = new IntersectionObserver((entries) => {
 }, observerOptions);
 
 // Observe elements for animation
-document.querySelectorAll('.section, .hero-stats, .expertise-card, .project-card').forEach(el => {
+document.querySelectorAll('.section, .hero-stats, .expertise-card').forEach(el => {
     animateOnScroll.observe(el);
 });
 
@@ -245,14 +245,12 @@ style.textContent = `
         }
     }
 
-    .expertise-card,
-    .project-card {
+    .expertise-card {
         opacity: 0;
         transform: translateY(30px);
     }
 
-    .expertise-card.animate-in,
-    .project-card.animate-in {
+    .expertise-card.animate-in {
         opacity: 1;
         transform: translateY(0);
         transition: all 0.6s ease;
@@ -262,10 +260,6 @@ style.textContent = `
     .expertise-card:nth-child(2) { transition-delay: 0.2s; }
     .expertise-card:nth-child(3) { transition-delay: 0.3s; }
     .expertise-card:nth-child(4) { transition-delay: 0.4s; }
-
-    .project-card:nth-child(1) { transition-delay: 0.1s; }
-    .project-card:nth-child(2) { transition-delay: 0.2s; }
-    .project-card:nth-child(3) { transition-delay: 0.3s; }
 `;
 document.head.appendChild(style);
 

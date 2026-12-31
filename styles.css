@@ -785,9 +785,9 @@ section[id] {
 }
 
 .article-image {
-    width: 100%;
+    max-height: 80vh;
+    width: auto;
     margin: 32px 0;
-    border: 1px solid var(--line);
     border-radius: var(--radius);
 }
 

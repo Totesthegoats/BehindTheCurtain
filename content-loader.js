@@ -3,7 +3,9 @@
 // Needs vendor/js-yaml.min.js, plus vendor/marked.min.js on article.html.
 
 const REPO = 'Totesthegoats/BehindTheCurtain';
-const BRANCH = 'main';
+// Cloudflare Pages previews live at <branch>.<project>.pages.dev; read that branch's content there.
+const previewMatch = location.hostname.match(/^([\w-]+)\.behindthecurtain\.pages\.dev$/);
+const BRANCH = previewMatch && !/^[0-9a-f]{8}$/.test(previewMatch[1]) ? previewMatch[1] : 'main';
 
 const CATEGORIES = {
     'day-job': 'Day job',

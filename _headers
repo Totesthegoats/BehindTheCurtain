@@ -1,13 +1,13 @@
 # Cloudflare Pages security headers.
 # Docs: https://developers.cloudflare.com/pages/configuration/headers/
 #
-# Built from a full audit of every external host this site actually loads:
-# Google Fonts, the Snipcart CDN + app (checkout, backed by Stripe), the
-# GitHub API + raw.githubusercontent.com (content-loader.js), and
-# Formspree (contact form). If Snipcart/Stripe need one more host at
-# checkout, the browser console will name it in a "Refused to ..." CSP
-# error — add that exact host to the matching directive below, nothing
-# else needs to change.
+# Hosts the site loads: Google Fonts, the GitHub API and raw.githubusercontent.com
+# (content-loader.js), and Formspree (contact form). The shop and admin rules
+# below loosen the policy for their pages only.
+#
+# When two rules match a path and both set the same header, Cloudflare sends
+# both values and the browser enforces both policies. A rule that loosens the
+# CSP must therefore detach the site-wide one first with "! Content-Security-Policy".
 
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
@@ -15,13 +15,28 @@
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=(), usb=(), magnetometer=(), gyroscope=(), interest-cohort=()
-  Content-Security-Policy: default-src 'self'; script-src 'self' https://*.snipcart.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://*.snipcart.com; font-src 'self' https://fonts.gstatic.com https://*.snipcart.com; img-src 'self' data: https://*.snipcart.com; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://formspree.io https://*.snipcart.com https://api.stripe.com; frame-src https://*.snipcart.com https://js.stripe.com; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; object-src 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://formspree.io; frame-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; object-src 'none'
 
-# Decap CMS (/admin) is a large third-party bundle (unpkg.com) we don't
-# control the internals of, and it's already gated behind GitHub OAuth +
-# noindex + robots.txt disallow — so it gets a deliberately looser CSP
-# here rather than risk breaking content editing. Every other header
-# above still applies (Cloudflare merges non-conflicting headers from
-# matching rules; only Content-Security-Policy is overridden below).
+# Snipcart's cart evaluates strings, uses inline event handlers and loads its
+# own fonts from Bunny Fonts, so the shop and checkout pages get those on top.
+/shop*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.snipcart.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net https://*.snipcart.com; font-src 'self' https://fonts.gstatic.com https://fonts.bunny.net https://*.snipcart.com; img-src 'self' data: https://*.snipcart.com; connect-src 'self' https://*.snipcart.com https://api.stripe.com; frame-src https://*.snipcart.com https://js.stripe.com https://*.stripe.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+
+/products/*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.snipcart.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net https://*.snipcart.com; font-src 'self' https://fonts.gstatic.com https://fonts.bunny.net https://*.snipcart.com; img-src 'self' data: https://*.snipcart.com; connect-src 'self' https://*.snipcart.com https://api.stripe.com; frame-src https://*.snipcart.com https://js.stripe.com https://*.stripe.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+
+/success*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.snipcart.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net https://*.snipcart.com; font-src 'self' https://fonts.gstatic.com https://fonts.bunny.net https://*.snipcart.com; img-src 'self' data: https://*.snipcart.com; connect-src 'self' https://*.snipcart.com https://api.stripe.com; frame-src https://*.snipcart.com https://js.stripe.com https://*.stripe.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+
+/cancel*
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://*.snipcart.com https://js.stripe.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://fonts.bunny.net https://*.snipcart.com; font-src 'self' https://fonts.gstatic.com https://fonts.bunny.net https://*.snipcart.com; img-src 'self' data: https://*.snipcart.com; connect-src 'self' https://*.snipcart.com https://api.stripe.com; frame-src https://*.snipcart.com https://js.stripe.com https://*.stripe.com; base-uri 'self'; form-action 'self'; frame-ancestors 'none'; object-src 'none'
+
+# Decap CMS (/admin) is a third-party bundle from unpkg.com, gated behind
+# GitHub OAuth, noindex and a robots.txt disallow.
 /admin/*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://github.com https://btc-oauth.totesthegoats.workers.dev; frame-src https://btc-oauth.totesthegoats.workers.dev; worker-src 'self' blob:
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://unpkg.com; style-src 'self' 'unsafe-inline' https://unpkg.com https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://raw.githubusercontent.com https://github.com https://btc-oauth.totesthegoats.workers.dev; frame-src https://btc-oauth.totesthegoats.workers.dev; worker-src 'self' blob:; frame-ancestors 'none'

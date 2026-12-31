@@ -12,7 +12,7 @@ tags:
 excerpt: "How I took the software that runs Bitcoin miners at a small hydro site from a simulator to live operation, and the failure on the first live day that my simulator had never modelled."
 readTime: "4 min read"
 featured: true
-draft: true
+draft: false
 ---
 
 A client wanted to use the spare power at a small hydro site in the UK to run Bitcoin miners, with the site's control system deciding how many run. I built the controller that starts and stops them, and took it from a simulation on my laptop to a live site.

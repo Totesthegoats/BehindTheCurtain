@@ -403,10 +403,26 @@ section[id] {
     color: var(--muted);
 }
 
-.hero-body {
-    max-width: 58ch;
+.hero-lines {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 6px;
+    max-width: 60ch;
     font-size: 1.05rem;
     color: var(--muted);
+}
+
+.hero-lines li:first-child {
+    color: var(--fg);
+}
+
+.hero-lines a {
+    color: inherit;
+    text-decoration: underline;
+    text-decoration-color: var(--accent);
+    text-underline-offset: 3px;
 }
 
 .hero-links {

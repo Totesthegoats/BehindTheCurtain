@@ -960,6 +960,11 @@ section[id] {
     }
 }
 
+.about-photo {
+    width: 100%;
+    border-radius: var(--radius);
+}
+
 .about-links {
     display: flex;
     flex-wrap: wrap;
@@ -1695,6 +1700,11 @@ section[id] {
     .expertise-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 24px;
+    }
+
+    .about-visual {
+        order: -1;
+        max-width: 360px;
     }
 
     .shop-featured {

@@ -51,7 +51,7 @@ After any restart or safety stop, the controller must not pick up its old target
 
 If the PLC's target is above zero, the controller holds its heartbeat. The PLC's controller-lost rule fires and the target goes to zero. The controller takes the zero, its heartbeat runs again, and the PLC adds miners back one review at a time.
 
-The site's PLC added a twist. It writes a register only when the value changes, so a PLC that already had a target of zero never sends it again, and the controller could wait forever. We agreed a timeout. With the watchdog changing and no target written, the controller takes the target as zero once it has held its heartbeat for longer than the PLC's controller-lost time. By then the PLC has set its own target to zero, so both sides agree.
+The site's PLC writes a register only when the value changes. A PLC that already had a target of zero never sends it again, so the controller could wait forever. We agreed a timeout. With the watchdog changing and no target written, the controller takes the target as zero once it has held its heartbeat for longer than the PLC's controller-lost time. By then the PLC has set its own target to zero, so both sides agree.
 
 ```python
 def wait_is_over(target, plc_alive, permissive_yes, held_for_s, assume_zero_after_s):
@@ -98,7 +98,7 @@ On the box, the controller runs as a systemd service on a Raspberry Pi based ind
 
 ## The first live day
 
-The second site went live in December 2026, and the first day turned up a failure the simulator never modelled. Every miner in service dropped out at least once. Its hashboards switched off by themselves while the controller believed it was mining. Each miner still answered and reported no error codes.
+When the second site went live, the first day turned up a failure the simulator never modelled. Every miner in service dropped out at least once. Its hashboards switched off by themselves while the controller believed it was mining. Each miner still answered and reported no error codes.
 
 The cause was upstream. The miners get their work through a proxy on the controller box, and the proxy's link to the pool kept failing while the internet itself stayed up. With no work to do, a miner restarts its mining process, and if the restart takes long enough it reports that it has stopped. The miner can't tell the controller why, because its only pool is the proxy and the proxy still looks alive.
 

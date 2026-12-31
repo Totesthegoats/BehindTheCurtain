@@ -92,7 +92,7 @@ Every input is a reading with a value, a unit, a timestamp, a source and a quali
 
 A missing price invalidates the power target but not the strike price, which depends only on bitcoin data.
 
-Two more cases needed explicit handling. A settlement period with no trades reported a price of £0.00, and a zero price makes mining look very attractive. The controller treats a zero-volume period as no data and uses the latest period that traded. Negative prices are the opposite case. They are real and valid, and the code must not reject them.
+Two more cases needed explicit handling. A settlement period with no trades reported a price of £0.00, and a zero price would make mining look better than exporting. The controller treats a zero-volume period as no data and uses the latest period that traded. Negative prices are the opposite case. They are real and valid, and the code must not reject them.
 
 An outage doesn't count as a planned stop. A few minutes without usable data give a zero target, but they don't restart the minimum stop. The run state and the period's decision are saved to disk and restored after a restart if the saved copy is recent, so a restart doesn't forget how long the fleet has been off.
 

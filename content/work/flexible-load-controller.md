@@ -33,7 +33,7 @@ The controller has to make that comparison for every settlement period, from pri
 
 ## What I built
 
-An edge controller, written in Python, that runs on site.
+I built an edge controller in Python that runs on site.
 
 At the main generation site the controller works out hashprice from public bitcoin network data, and the export value of each settlement period from the price and the site's export terms. A day-ahead planner picks off, the floor or full power for every period of tomorrow, honouring minimum run and stop times. The two site meters cap the result, so the miners and their cooling always fit under the power available less a reserve. Every few seconds the controller publishes a strike price and a power target over HTTPS for the dispatch software that commands the miners. Each output carries a validity flag, an expiry time and a reason. A dashboard draws the site as a diagram, charts both outputs, and lists every change of target with its reason.
 
@@ -41,7 +41,7 @@ At a second, smaller site the controller commands the miners itself. The site PL
 
 ## How it is tested
 
-The second site went live in December 2026. The main site is still in build and simulation, so testing carries the weight there.
+The second site is live. The main site is still in build and simulation, so the evidence for it comes from the tests below.
 
 - The core logic is pure and tested with hand-worked values, including export value equal to the strike price, stale data, missing data and a zero target.
 - The day-ahead planner is checked against brute force.
@@ -53,4 +53,4 @@ The second site went live in December 2026. The main site is still in build and 
 
 ## Stack
 
-Python 3.12 managed with uv, with pydantic models for every reading and adaptor contract. Each external input sits behind an interface with a simulated and a real implementation. YAML config holds every threshold and timing. Pytest runs with the network blocked, alongside ruff and mypy, in CI on every pull request. Modbus RTU over RS485 to the PLC, the WhatsMiner API to the miners, HTTPS with a private certificate authority per site, and systemd on a Raspberry Pi based industrial controller.
+The controller is Python 3.12, managed with uv, with pydantic models for every reading and adaptor contract. Each external input sits behind an interface with a simulated and a real implementation. YAML config holds every threshold and timing. Pytest runs with the network blocked, alongside ruff and mypy, in CI on every pull request. It talks Modbus RTU over RS485 to the PLC and the WhatsMiner API to the miners, publishes over HTTPS with a private certificate authority per site, and runs under systemd on a Raspberry Pi based industrial controller.

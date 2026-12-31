@@ -17,13 +17,13 @@ I'm building an edge controller for a renewable generation client in the UK. The
 
 ## The problem with only exporting
 
-A generation site earns money by exporting. In the GB market, electricity is priced per settlement period, which is half an hour, and the site's output is sold at each period's price. Most of the time that works. When generation across the grid outstrips demand, though, and the wholesale price falls. Sometimes it goes below zero, and the generator pays to export.
+A generation site earns money by exporting. In the GB market, electricity is priced per settlement period, which is half an hour, and the site's output is sold at each period's price. Most of the time that works. When generation across the grid outstrips demand, though, the wholesale price falls. Sometimes it goes below zero, and the generator pays to export.
 
 Without batteries the site can't store the energy, and it doesn't want to waste it. It needs a load it can switch on when exporting pays badly and switch off when exporting pays well.
 
 ## Why miners fit
 
-Bitcoin miners suit that job well, for four reasons:
+Bitcoin miners suit that job for four reasons:
 
 - They start and stop in minutes, and stopping loses nothing. A miner has no half-finished batch to throw away. Every hash is an independent attempt at a block.
 - Their income doesn't depend on the local grid. A miner earns the same per terahash at 3 a.m. on a Sunday as at 6 p.m. on a Tuesday. The comparison with export moves with the export price, the bitcoin price and the network, and nothing local.
@@ -93,4 +93,4 @@ The client has a second, smaller site where the reasoning differs. That site's g
 
 ## Where it stands
 
-At the main site the controller is in build and simulation. It runs on simulated meters and on recorded real days of prices and bitcoin data, with commissioning on site to follow. The second site went live in December 2026. The next post covers how the controller plans tomorrow from day-ahead prices, and what it does when a price feed fails.
+At the main site the controller is in build and simulation. It runs on simulated meters and on recorded real days of prices and bitcoin data, with commissioning on site to follow. The second site is already live. The next post covers how the controller plans tomorrow from day-ahead prices, and what it does when a price feed fails.

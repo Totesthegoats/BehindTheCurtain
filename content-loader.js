@@ -101,14 +101,11 @@ function postCard(entry, { featured = false } = {}) {
                 ${category ? `<span class="writing-category">${CATEGORIES[category] || category}</span>` : ''}
                 ${draftBadge(entry.data)}
                 <span class="writing-date">${formatDate(date)}</span>
+                ${readTime ? `<span class="read-time">${readTime}</span>` : ''}
             </div>
             <h3 class="writing-title"><a href="${href}">${title}</a></h3>
             <p class="writing-excerpt">${excerpt}</p>
-            <div class="writing-meta">
-                <span class="read-time">${readTime}</span>
-                <div class="writing-tags">${chips(tags, 'tag')}</div>
-            </div>
-            <a class="read-more" href="${href}">Read post →</a>
+            ${(tags || []).length ? `<div class="writing-tags">${chips(tags, 'tag')}</div>` : ''}
         </article>`;
 }
 
@@ -217,7 +214,6 @@ function renderNotFound(container, back) {
     document.title = 'Not found | Behind the Curtain';
     container.innerHTML = `
         <div class="article-not-found">
-            <span class="section-tag">Not found</span>
             <h1>Nothing here</h1>
             <p>That page doesn't exist, or it has moved.</p>
             <a class="btn btn-primary" href="${back.backHref}">${back.backLabel}</a>

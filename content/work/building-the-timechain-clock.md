@@ -27,7 +27,7 @@ real time. If you've ever looked up the BlockClock, you probably had the same
 reaction I did: beautiful device, but €399 is a lot of money for something
 that essentially polls an API and refreshes a screen.
 
-So I decided to build my own. What started as a weekend tinkering project has turned into something I'm proud of. The Timechain Calendar is a modular Bitcoin blockchain display system you can build yourself for around €45 a module, or roughly €180 for a full four-module setup.
+So I decided to build my own. What started as a weekend tinkering project has turned into something I'm proud of. The Timechain Clock is a modular Bitcoin blockchain display system you can build yourself for around €45 a module, or roughly €180 for a full four-module setup.
 
 Here's the story of how I got there.
 

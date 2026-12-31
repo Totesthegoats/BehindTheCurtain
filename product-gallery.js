@@ -1,7 +1,7 @@
 // ===== Product image gallery + shop grid thumbnails =====
 // Reads /products.json and swaps placeholder divs for real photos wherever
 // they exist on disk. Any image that hasn't been added yet is left as the
-// camera-icon placeholder — nothing looks broken either way.
+// text placeholder, so nothing looks broken either way.
 //
 // To add real photos: see README.md -> "Adding product photos". No changes
 // to this file or to products.json are needed to drop a photo in.
@@ -46,7 +46,7 @@
     function altTextFor(productName, resolvedPath) {
         var file = resolvedPath.split('/').pop().replace(/\.[^./]+$/, '');
         if (file.toLowerCase() === 'main') return productName;
-        return productName + ' — ' + file.replace(/-/g, ' ');
+        return productName + ', ' + file.replace(/-/g, ' ');
     }
 
     // ===== Shop grid + featured product thumbnails =====

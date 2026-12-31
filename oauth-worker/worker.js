@@ -9,11 +9,11 @@
 //   of the flow. Without this check, ANY website could open a popup to
 //   /auth, have a visitor authorize this app, and have the resulting
 //   token handed straight back to the attacker's page via postMessage.
-//   This is not hypothetical — it's exactly how an unauthorized user
+//   This is not hypothetical. It's exactly how an unauthorized user
 //   previously reached the CMS. Never widen this to '*' or to a
 //   dynamically-reflected e.origin.
 // - The OAuth scope below is deliberately minimal: `public_repo` (write
-//   access to public repos only — not the user's private repos) and
+//   access to public repos only, not the user's private repos) and
 //   `read:user` (read-only profile info for the CMS's "logged in as"
 //   display). If this repo is ever made private, this must change to
 //   the full `repo` scope, and access must be restricted to actual
@@ -82,7 +82,7 @@ export default {
       }
 
       if (!expectedState || returnedState !== expectedState) {
-        return new Response('Invalid or expired state parameter — please try logging in again.', {
+        return new Response('Invalid or expired state parameter. Please try logging in again.', {
           status: 400,
           headers,
         });
@@ -113,7 +113,7 @@ export default {
 
       const token = tokenData.access_token;
 
-      // Only ever hand the token to a known, trusted origin — never to
+      // Only ever hand the token to a known, trusted origin, never to
       // whatever origin happens to have opened this popup (see notes above).
       const html = `<!DOCTYPE html>
 <html>

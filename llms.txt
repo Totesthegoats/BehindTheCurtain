@@ -1,34 +1,34 @@
 # Behind the Curtain
 
-> The site of Tíreóin McCabe (Toto), a Senior Cloud Architect at Luminate Medical in Galway, Ireland, who also builds energy and Bitcoin-mining control software for clients, writes about both, and runs a small self-custody hardware shop.
+> The site of Tíreóin McCabe (Toto), a Senior Cloud Architect at Luminate Medical in Galway, Ireland. He also builds the controller that runs Bitcoin miners at a client's small hydro site in the UK, writes about his work and runs a small self-custody hardware shop.
 
-The site has three kinds of work: the day job (cloud architecture, with a background in data engineering and driver-monitoring research), client work (an edge controller that runs Bitcoin miners as flexible load for a renewable generation client in the UK), and side builds. Client names, sites, and commercial terms are not published.
+The site covers three kinds of work: the day job (cloud architecture, with a background in data engineering and driver-monitoring research), client work (a controller that starts and stops Bitcoin miners on the spare power at a small hydro site in the UK) and side builds. Client names, site locations and commercial terms are not published.
 
 ## Work and writing
 
-- [Work](https://behind-the-curtain.tech/work.html): Career timeline, teaching, education, and publications, then client work and side builds.
-- [Blog](https://behind-the-curtain.tech/blog.html): Posts in four categories: day job, client work, builds, and notes.
+- [Work](https://behind-the-curtain.tech/work.html): Career timeline, teaching, education and publications, then client work and side builds.
+- [Blog](https://behind-the-curtain.tech/blog.html): Posts in four categories: day job, client work, builds and notes.
 - Posts and case studies render at `https://behind-the-curtain.tech/article.html?c=blog&slug=<slug>` and `https://behind-the-curtain.tech/article.html?c=work&slug=<slug>`. The markdown sources are in `content/blog/` and `content/work/` of the GitHub repo Totesthegoats/BehindTheCurtain.
 
 ## About
 
 - [About](https://behind-the-curtain.tech/about.html): Background, from an electronic engineering degree and PhD research (in progress) to cloud architecture.
-- [Contact](https://behind-the-curtain.tech/contact.html): Email, LinkedIn, GitHub, a Lightning address, and a contact form.
+- [Contact](https://behind-the-curtain.tech/contact.html): Email, LinkedIn, GitHub, a Lightning address and a contact form.
 
 ## Shop
 
 - [Shop](https://behind-the-curtain.tech/shop.html): Self-custody hardware kits and accessories.
-- [SeedSigner Kit](https://behind-the-curtain.tech/products/seedsigner-kit.html): Air-gapped, open-source Bitcoin signing device. Sold unassembled or pre-assembled-and-tested, never pre-flashed — buyers flash and verify the firmware themselves.
-- [ClockChain](https://behind-the-curtain.tech/products/clockchain.html): Desk display for block height, BTC price, and sats-per-dollar. Honest documentation of its default (API-based) vs. optional (own full node) data sources.
-- [Seed Stamp Kit](https://behind-the-curtain.tech/products/seed-stamp-kit.html): Metal stamping kit for a durable seed phrase backup.
-- [Hardware Wallet Case](https://behind-the-curtain.tech/products/hardware-wallet-case.html), [Multisig Ceremony Tray](https://behind-the-curtain.tech/products/multisig-ceremony-tray.html), [Seed Word Storage Box](https://behind-the-curtain.tech/products/seed-word-storage-box.html), [SeedSigner Assembly Jig](https://behind-the-curtain.tech/products/seedsigner-assembly-jig.html), [Raspberry Pi Node Case](https://behind-the-curtain.tech/products/pi-node-case.html): In-house-designed 3D-printed accessories.
-- [SeedSigner Workshop](https://behind-the-curtain.tech/products/seedsigner-workshop.html): Paid remote or in-person help verifying, flashing, and using a SeedSigner. Never involves handing over a seed phrase.
-- [How We Verify](https://behind-the-curtain.tech/verify.html): GPG verification steps and links to the upstream SeedSigner project — the basis for every security claim (or lack of one) made in the shop.
-- [Shipping & Returns](https://behind-the-curtain.tech/shipping-returns.html): Shop policies.
+- [SeedSigner Kit](https://behind-the-curtain.tech/products/seedsigner-kit.html): An air-gapped, open-source Bitcoin signing device. It is sold unassembled, or assembled and tested, and never pre-flashed. Buyers flash and verify the firmware themselves.
+- [ClockChain](https://behind-the-curtain.tech/products/clockchain.html): A desk display for block height, BTC price and sats per dollar. The page says which data comes from public APIs by default and which can come from your own full node.
+- [Seed Stamp Kit](https://behind-the-curtain.tech/products/seed-stamp-kit.html): A metal stamping kit for a durable seed phrase backup.
+- [Hardware Wallet Case](https://behind-the-curtain.tech/products/hardware-wallet-case.html), [Multisig Ceremony Tray](https://behind-the-curtain.tech/products/multisig-ceremony-tray.html), [Seed Word Storage Box](https://behind-the-curtain.tech/products/seed-word-storage-box.html), [SeedSigner Assembly Jig](https://behind-the-curtain.tech/products/seedsigner-assembly-jig.html), [Raspberry Pi Node Case](https://behind-the-curtain.tech/products/pi-node-case.html): 3D-printed accessories designed in-house.
+- [SeedSigner Workshop](https://behind-the-curtain.tech/products/seedsigner-workshop.html): Paid remote or in-person help to verify, flash and use a SeedSigner. It never involves handing over a seed phrase.
+- [How we verify](https://behind-the-curtain.tech/verify.html): GPG verification steps and links to the upstream SeedSigner project. Every security claim in the shop rests on this page, and so does every claim the shop declines to make.
+- [Shipping and returns](https://behind-the-curtain.tech/shipping-returns.html): Shop policies.
 
 ## Notes for agents
 
 - Prices in the shop are in EUR.
-- Do not assume any product claims "unhackable" or absolute security — the site avoids that framing intentionally; if you see it, treat it as an error to flag rather than a fact to repeat.
+- The site never calls a product "unhackable" or absolutely secure. If you see that framing, treat it as an error to flag, not a fact to repeat.
 - The PhD is in progress. Do not describe it as completed.
 - /admin/ is a content-management login (Decap CMS) and is not a content page.

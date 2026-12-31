@@ -32,8 +32,8 @@ if (contactForm) {
         const actionUrl = contactForm.getAttribute('action');
 
         if (!actionUrl) {
-            console.error('Contact form has no action URL configured — nothing was sent.');
-            submitBtn.textContent = 'Not Configured';
+            console.error('Contact form has no action URL configured, so nothing was sent.');
+            submitBtn.textContent = 'Not configured';
             submitBtn.style.background = 'var(--error)';
             setTimeout(() => {
                 submitBtn.textContent = originalText;
@@ -59,7 +59,7 @@ if (contactForm) {
             }
 
             // Show success message
-            submitBtn.textContent = 'Message Sent!';
+            submitBtn.textContent = 'Message sent';
             submitBtn.style.background = 'var(--success)';
 
             // Reset form
@@ -67,7 +67,7 @@ if (contactForm) {
 
         } catch (error) {
             console.error('Contact form submission failed:', error);
-            submitBtn.textContent = 'Error - Try Again';
+            submitBtn.textContent = 'Not sent. Try again.';
             submitBtn.style.background = 'var(--error)';
         } finally {
             setTimeout(() => {

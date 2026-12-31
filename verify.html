@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>How to Verify Your Device | Behind the Curtain</title>
+    <title>How to verify your device | Behind the Curtain</title>
     <meta name="description" content="Don't trust, verify. How to check the firmware on your SeedSigner against upstream signed releases before you trust it with real funds.">
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -35,7 +35,7 @@
 
     <section class="section page-header">
         <div class="container">
-            <h1>Don't Trust, Verify</h1>
+            <h1>Don't trust, verify</h1>
             <p class="hero-subtitle">The same principle that applies to Bitcoin nodes applies to the hardware on your desk. Here's how to check it yourself instead of taking our word for it.</p>
         </div>
     </section>
@@ -43,8 +43,8 @@
     <section class="section">
         <div class="container">
             <div class="product-body-section">
-                <p class="lead">Behind the Curtain sources parts, assembles hardware, and tests fit and function. We do not write, control, or have any special ability to alter the open-source firmware that runs on devices like SeedSigner. That firmware is published, signed, and verifiable independently of us — and you should independently verify it before trusting a device with real funds.</p>
-                <p>This isn't a courtesy disclaimer. It's the whole point of an air-gapped, open-source signing device: you shouldn't have to trust <em>us</em>, or Amazon, or anyone in between. You only need to trust that the signature on the software matches the developer's published key, and that reproducible builds match the published source. Below is how to check both.</p>
+                <p class="lead">Behind the Curtain sources parts, assembles hardware, and tests fit and function. We do not write, control, or have any special ability to alter the open-source firmware that runs on devices like SeedSigner. That firmware is published, signed and verifiable without us. Verify it yourself before you trust a device with real funds.</p>
+                <p>This isn't a courtesy disclaimer. It's the whole point of an air-gapped, open-source signing device. You shouldn't have to trust <em>us</em>, or Amazon, or anyone in between. You only need to trust that the signature on the software matches the developer's published key, and that reproducible builds match the published source. Below is how to check both.</p>
             </div>
 
             <div class="verify-steps">
@@ -52,7 +52,7 @@
                     <div class="verify-step-number">01</div>
                     <div class="verify-step-content">
                         <h3>Download the release from the source, not from us</h3>
-                        <p>Go straight to the official SeedSigner GitHub releases page and download the <span class="inline-code">.img.zip</span> file for your Pi model, along with its matching <span class="inline-code">.sha256</span> and <span class="inline-code">.sig</span> files. If your kit shipped with a microSD card, treat it as blank — don't trust a pre-written card, flash it yourself from a file you downloaded and verified.</p>
+                        <p>Go straight to the official SeedSigner GitHub releases page and download the <span class="inline-code">.img.zip</span> file for your Pi model, along with its matching <span class="inline-code">.sha256</span> and <span class="inline-code">.sig</span> files. If your kit shipped with a microSD card, treat it as blank. Don't trust a pre-written card. Flash it yourself from a file you downloaded and verified.</p>
                     </div>
                 </div>
                 <div class="verify-step">
@@ -72,45 +72,45 @@
                 <div class="verify-step">
                     <div class="verify-step-number">04</div>
                     <div class="verify-step-content">
-                        <h3>Check the key fingerprint out-of-band</h3>
-                        <p>A "good signature" only proves the file matches <em>some</em> key — confirm it's the right key by comparing the fingerprint against the SeedSigner project's Keybase profile and other independent, out-of-band posts. Ignore any name or email on the key; only the fingerprint counts.</p>
+                        <h3>Check the key fingerprint out of band</h3>
+                        <p>A "good signature" only proves that the file matches <em>some</em> key. To confirm it's the right key, compare the fingerprint with the SeedSigner project's Keybase profile and other independent posts. Ignore any name or email on the key. Only the fingerprint counts.</p>
                     </div>
                 </div>
                 <div class="verify-step">
                     <div class="verify-step-number">05</div>
                     <div class="verify-step-content">
                         <h3>Flash it yourself</h3>
-                        <p>Once verified, write the image to the microSD card yourself (Raspberry Pi Imager or Balena Etcher both work). This is also why we don't sell a pre-flashed option — the point of verifying is that you did it, on hardware you control, immediately before use.</p>
+                        <p>Once verified, write the image to the microSD card yourself (Raspberry Pi Imager or Balena Etcher both work). This is also why we don't sell a pre-flashed option. The point of verifying is that you did it, on hardware you control, right before use.</p>
                     </div>
                 </div>
             </div>
 
             <div class="trust-note">
-                <p>Accessories like the ClockChain, Seed Stamp Kit, and 3D-printed cases don't run signable firmware, so this process doesn't apply to them the same way — but the same instinct does: check dimensions, check materials, and don't take a shop's word for anything you can verify yourself.</p>
+                <p>Accessories like the ClockChain, the Seed Stamp Kit and the 3D-printed cases don't run signable firmware, so this process doesn't apply to them in the same way. The same instinct does. Check dimensions and materials, and don't take a shop's word for anything you can verify yourself.</p>
             </div>
 
             <div class="section-header">
-                <h2>Go Straight to the Upstream Project</h2>
+                <h2>Go straight to the upstream project</h2>
             </div>
             <div class="verify-links">
                 <div class="verify-link-card">
-                    <h4>SeedSigner Project Site</h4>
-                    <a href="https://seedsigner.com/" target="_blank" rel="noopener">seedsigner.com →</a>
+                    <h4>SeedSigner project site</h4>
+                    <a href="https://seedsigner.com/" target="_blank" rel="noopener">seedsigner.com</a>
                     <p>Official project site, hardware guides, and software downloads.</p>
                 </div>
                 <div class="verify-link-card">
-                    <h4>Verifying Your Download</h4>
-                    <a href="https://github.com/SeedSigner/seedsigner#verifying-your-download" target="_blank" rel="noopener">github.com/SeedSigner →</a>
+                    <h4>Verifying your download</h4>
+                    <a href="https://github.com/SeedSigner/seedsigner#verifying-your-download" target="_blank" rel="noopener">github.com/SeedSigner</a>
                     <p>The project's own step-by-step GPG verification instructions, straight from the source repo.</p>
                 </div>
                 <div class="verify-link-card">
-                    <h4>Official Releases</h4>
-                    <a href="https://github.com/SeedSigner/seedsigner/releases" target="_blank" rel="noopener">GitHub Releases →</a>
+                    <h4>Official releases</h4>
+                    <a href="https://github.com/SeedSigner/seedsigner/releases" target="_blank" rel="noopener">GitHub releases</a>
                     <p>Signed firmware images, checksums, and release notes.</p>
                 </div>
                 <div class="verify-link-card">
-                    <h4>Public Key / Fingerprint</h4>
-                    <a href="https://keybase.io/seedsigner" target="_blank" rel="noopener">keybase.io/seedsigner →</a>
+                    <h4>Public key and fingerprint</h4>
+                    <a href="https://keybase.io/seedsigner" target="_blank" rel="noopener">keybase.io/seedsigner</a>
                     <p>Out-of-band identity for confirming the signing key fingerprint.</p>
                 </div>
             </div>
@@ -144,8 +144,8 @@
                         <ul>
                             <li><a href="https://www.linkedin.com/in/tireoin-mc-cabe-a6930264/" target="_blank" rel="noopener">LinkedIn</a></li>
                             <li><a href="https://github.com/Totesthegoats" target="_blank" rel="noopener">GitHub</a></li>
-                            <li><a href="verify.html">How We Verify</a></li>
-                            <li><a href="shipping-returns.html">Shipping &amp; Returns</a></li>
+                            <li><a href="verify.html">How we verify</a></li>
+                            <li><a href="shipping-returns.html">Shipping and returns</a></li>
                         </ul>
                     </div>
                 </div>

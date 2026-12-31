@@ -31,7 +31,7 @@ const COLLECTIONS = {
 };
 
 const SHOW_DRAFTS = new URLSearchParams(location.search).get('drafts') === '1';
-const LOAD_ERROR = '<p class="error">Couldn\'t load this right now. Please try again later.</p>';
+const LOAD_ERROR = '<p class="error">Couldn\'t load this. Try again later.</p>';
 
 function articleUrl(collection, slug) {
     return `article.html?c=${collection}&slug=${encodeURIComponent(slug)}${SHOW_DRAFTS ? '&drafts=1' : ''}`;
@@ -133,9 +133,9 @@ function workCard(entry) {
                 ${checklist(highlights)}
                 <div class="project-tech">${chips(technologies, 'tech-tag')}</div>
                 <div class="project-links">
-                    <a class="project-link" href="${href}">Read more →</a>
-                    ${links.liveUrl ? `<a class="project-link" href="${links.liveUrl}" target="_blank" rel="noopener">Live site →</a>` : ''}
-                    ${links.githubUrl ? `<a class="project-link" href="${links.githubUrl}" target="_blank" rel="noopener">GitHub →</a>` : ''}
+                    <a class="project-link" href="${href}">Read more</a>
+                    ${links.liveUrl ? `<a class="project-link" href="${links.liveUrl}" target="_blank" rel="noopener">Live site</a>` : ''}
+                    ${links.githubUrl ? `<a class="project-link" href="${links.githubUrl}" target="_blank" rel="noopener">GitHub</a>` : ''}
                 </div>
             </div>
         </article>`;
@@ -149,7 +149,7 @@ function caseStudyCard(entry) {
             <h3>${title}</h3>
             <p>${summary}</p>
             <div class="project-tech">${chips(technologies, 'tech-tag')}</div>
-            <a class="project-link" href="${articleUrl('work', entry.slug)}">Read the case study →</a>
+            <a class="project-link" href="${articleUrl('work', entry.slug)}">Read the case study</a>
         </div>
         ${checklist(highlights)}`;
 }
@@ -245,7 +245,7 @@ async function renderArticle(container) {
     const back = COLLECTIONS[collection] || COLLECTIONS.blog;
     const backLink = document.getElementById('article-back');
     backLink.setAttribute('href', back.backHref);
-    backLink.textContent = `← ${back.backLabel}`;
+    backLink.textContent = back.backLabel;
     document.querySelector(`.nav-links a[href="${back.backHref}"]`)?.classList.add('active');
 
     let entry;
@@ -288,9 +288,9 @@ async function renderArticle(container) {
         <div class="article-body">${marked.parse(entry.body)}</div>
         ${links.liveUrl || links.githubUrl || data.post ? `
             <div class="project-links">
-                ${links.liveUrl ? `<a class="project-link" href="${links.liveUrl}" target="_blank" rel="noopener">Live site →</a>` : ''}
-                ${links.githubUrl ? `<a class="project-link" href="${links.githubUrl}" target="_blank" rel="noopener">GitHub →</a>` : ''}
-                ${data.post ? `<a class="project-link" href="${articleUrl('blog', data.post)}">Read the related post →</a>` : ''}
+                ${links.liveUrl ? `<a class="project-link" href="${links.liveUrl}" target="_blank" rel="noopener">Live site</a>` : ''}
+                ${links.githubUrl ? `<a class="project-link" href="${links.githubUrl}" target="_blank" rel="noopener">GitHub</a>` : ''}
+                ${data.post ? `<a class="project-link" href="${articleUrl('blog', data.post)}">Read the related post</a>` : ''}
             </div>` : ''}`;
 }
 

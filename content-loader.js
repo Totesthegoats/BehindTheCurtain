@@ -53,7 +53,15 @@ async function fetchText(url) {
     return response.text();
 }
 
-async function listEntries(collection) {
+// The home page reads the blog list twice (latest posts and the "now" strip), so each list loads once.
+const entryLists = {};
+
+function listEntries(collection) {
+    entryLists[collection] ||= loadEntries(collection);
+    return entryLists[collection];
+}
+
+async function loadEntries(collection) {
     const response = await fetch(`https://api.github.com/repos/${REPO}/contents/${COLLECTIONS[collection].dir}?ref=${BRANCH}`);
     if (response.status === 404) return [];
     if (!response.ok) throw new Error(`GitHub API returned ${response.status}`);
@@ -154,7 +162,7 @@ async function renderBlog(list) {
 
     let posts;
     try {
-        posts = (await listEntries('blog')).sort(byDateDesc);
+        posts = [...await listEntries('blog')].sort(byDateDesc);
     } catch (error) {
         console.error(error);
         list.innerHTML = LOAD_ERROR;
@@ -176,7 +184,7 @@ async function renderBlog(list) {
 
 async function renderLatestPosts(list) {
     try {
-        const posts = (await listEntries('blog')).sort(byDateDesc).slice(0, Number(list.dataset.limit) || 3);
+        const posts = [...await listEntries('blog')].sort(byDateDesc).slice(0, Number(list.dataset.limit) || 3);
         list.innerHTML = posts.length ? posts.map((post) => postCard(post)).join('') : '<p class="no-results">No posts yet.</p>';
     } catch (error) {
         console.error(error);
@@ -184,10 +192,21 @@ async function renderLatestPosts(list) {
     }
 }
 
+async function renderLatestPostLink(link) {
+    try {
+        const [latest] = [...await listEntries('blog')].sort(byDateDesc);
+        if (!latest) return;
+        link.textContent = latest.data.title;
+        link.setAttribute('href', articleUrl('blog', latest.slug));
+    } catch (error) {
+        console.warn('Latest post unavailable, keeping the default link.', error);
+    }
+}
+
 async function renderWorkSections(lists) {
     let items;
     try {
-        items = (await listEntries('work')).sort(byFeaturedThenTitle);
+        items = [...await listEntries('work')].sort(byFeaturedThenTitle);
     } catch (error) {
         console.error(error);
         lists.forEach((list) => { list.innerHTML = LOAD_ERROR; });
@@ -279,6 +298,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const renderers = {
         'blog-posts': renderBlog,
         'latest-posts': renderLatestPosts,
+        'latest-post-link': renderLatestPostLink,
         'featured-work': renderFeaturedWork,
         'article': renderArticle,
     };

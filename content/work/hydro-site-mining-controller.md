@@ -12,7 +12,7 @@ status: active
 highlights:
   - "Built and tested against a simulated site before any hardware arrived"
   - "Rehearsed on spare hardware, then bench tested on site"
-  - "Commissioned with the site's PLC engineer in shadow mode first, then in signed stages"
+  - "Commissioned alongside the site's PLC engineer, in shadow mode first"
   - "Live, with off-site monitoring"
 featured: true
 post: 2026-12-31-commissioning-a-site-controller

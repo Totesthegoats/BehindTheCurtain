@@ -210,7 +210,7 @@ Before going live with the shop, double check:
 - HTML5
 - CSS3 (with CSS Variables)
 - Vanilla JavaScript
-- Google Fonts (Space Grotesk, JetBrains Mono)
+- Google Fonts (Archivo, IBM Plex Mono)
 - [Snipcart](https://snipcart.com) (cart/checkout, backed by Stripe)
 - Decap CMS (blog posts and work items, via `admin/`)
 - [marked](https://marked.js.org) and [js-yaml](https://github.com/nodeca/js-yaml), vendored in `vendor/`

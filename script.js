@@ -34,7 +34,7 @@ if (contactForm) {
         if (!actionUrl) {
             console.error('Contact form has no action URL configured — nothing was sent.');
             submitBtn.textContent = 'Not Configured';
-            submitBtn.style.background = 'var(--color-error)';
+            submitBtn.style.background = 'var(--error)';
             setTimeout(() => {
                 submitBtn.textContent = originalText;
                 submitBtn.style.background = '';
@@ -60,7 +60,7 @@ if (contactForm) {
 
             // Show success message
             submitBtn.textContent = 'Message Sent!';
-            submitBtn.style.background = 'var(--color-success)';
+            submitBtn.style.background = 'var(--success)';
 
             // Reset form
             contactForm.reset();
@@ -68,7 +68,7 @@ if (contactForm) {
         } catch (error) {
             console.error('Contact form submission failed:', error);
             submitBtn.textContent = 'Error - Try Again';
-            submitBtn.style.background = 'var(--color-error)';
+            submitBtn.style.background = 'var(--error)';
         } finally {
             setTimeout(() => {
                 submitBtn.textContent = originalText;
@@ -96,7 +96,7 @@ document.addEventListener('keydown', (e) => {
                 left: 50%;
                 transform: translate(-50%, -50%);
                 font-size: 200px;
-                color: #f7931a;
+                color: var(--accent);
                 z-index: 9999;
                 animation: bitcoinPop 2s ease forwards;
             `;

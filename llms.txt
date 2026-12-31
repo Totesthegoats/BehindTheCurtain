@@ -19,7 +19,7 @@ The site covers three kinds of work: the day job (cloud architecture, with a bac
 
 - [Shop](https://behind-the-curtain.tech/shop.html): Self-custody hardware kits and accessories.
 - [SeedSigner Kit](https://behind-the-curtain.tech/products/seedsigner-kit.html): An air-gapped, open-source Bitcoin signing device. It is sold unassembled, or assembled and tested, and never pre-flashed. Buyers flash and verify the firmware themselves.
-- [ClockChain](https://behind-the-curtain.tech/products/clockchain.html): A desk display for block height, BTC price and sats per dollar. The page says which data comes from public APIs by default and which can come from your own full node.
+- [Timechain Clock](https://behind-the-curtain.tech/products/clockchain.html): A desk display for block height, BTC price and sats per dollar. The page says which data comes from public APIs by default and which can come from your own full node.
 - [Seed Stamp Kit](https://behind-the-curtain.tech/products/seed-stamp-kit.html): A metal stamping kit for a durable seed phrase backup.
 - [Hardware Wallet Case](https://behind-the-curtain.tech/products/hardware-wallet-case.html), [Multisig Ceremony Tray](https://behind-the-curtain.tech/products/multisig-ceremony-tray.html), [Seed Word Storage Box](https://behind-the-curtain.tech/products/seed-word-storage-box.html), [SeedSigner Assembly Jig](https://behind-the-curtain.tech/products/seedsigner-assembly-jig.html), [Raspberry Pi Node Case](https://behind-the-curtain.tech/products/pi-node-case.html): 3D-printed accessories designed in-house.
 - [SeedSigner Workshop](https://behind-the-curtain.tech/products/seedsigner-workshop.html): Paid remote or in-person help to verify, flash and use a SeedSigner. It never involves handing over a seed phrase.

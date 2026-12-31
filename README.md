@@ -192,7 +192,7 @@ Before going live with the shop, double check:
 - [ ] Snipcart dashboard domain matches your live Cloudflare Pages domain
 - [ ] Stripe is connected in the Snipcart dashboard and a real test order has been placed
 - [ ] Snipcart store currency is set to **EUR** (see step 3 in "Snipcart setup")
-- [ ] Placeholder prices in this repo (SeedSigner Kit €89/€139, SeedSigner Workshop €59/€149, ClockChain €199, Seed Stamp Kit €59, 3D-printed accessories €12-€39) have been reviewed and updated to real pricing
+- [ ] Placeholder prices in this repo (SeedSigner Kit €89/€139, SeedSigner Workshop €59/€149, Timechain Clock €199, Seed Stamp Kit €59, 3D-printed accessories €12-€39) have been reviewed and updated to real pricing
 - [ ] After deploying, add an item to the cart and open checkout, submit the contact form, and log into `/admin` at least once — this confirms the CSP in `_headers` isn't silently blocking any of them (see "Security Headers" below)
 
 ## Security Headers

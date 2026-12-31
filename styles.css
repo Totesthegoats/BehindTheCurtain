@@ -487,15 +487,6 @@ section[id] {
     margin-bottom: 20px;
 }
 
-.lane-card .project-link {
-    margin-top: auto;
-    align-self: flex-start;
-}
-
-.lane-card:hover h3 {
-    color: var(--accent);
-}
-
 .case-study-card {
     display: grid;
     grid-template-columns: 3fr 2fr;

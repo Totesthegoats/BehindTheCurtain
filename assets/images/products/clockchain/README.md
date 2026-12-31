@@ -1,4 +1,4 @@
-# Photos for: ClockChain
+# Photos for: Timechain Clock
 
 Drop files into this folder with the exact names below to replace the site's placeholder — no code changes needed. `main.jpg` is used as the shop grid thumbnail; the rest appear as gallery thumbnails on the product page, in this order.
 

@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Multisig Ceremony Tray | Behind the Curtain</title>
-    <meta name="description" content="A 3D-printed tray for organizing devices, seed backups, and notes during a multisig setup or signing ceremony.">
+    <meta name="description" content="A 3D-printed tray for a multisig setup or signing ceremony. Choose a station for each signer: SeedSigner, Goldfish, Coldcard, Jade, Trezor, Passport, BitBox, Ledger or Keystone.">
     <link rel="stylesheet" href="../styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -62,7 +62,58 @@
                             <div><h3>Multisig Ceremony Tray</h3></div>
                             <div class="product-price">€39</div>
                         </div>
-                        <p class="buy-box-desc">Holds up to three signing devices plus space for seed cards or notes. Designed around common Pi-Zero-based devices like SeedSigner; general-purpose slots fit most compact hardware wallets.</p>
+                        <p class="buy-box-desc">Three signing stations and a notes station that dock together in a row. Each signing station is shaped for one signer and holds its seed card and microSD cards beside it. Pick a station for each signer you use, and mix vendors or repeat one.</p>
+                        <div class="buy-box-options">
+                            <div class="form-group">
+                                <label for="station-1">Station 1 (KEY 1)</label>
+                                <select id="station-1" data-custom-field="1" autocomplete="off">
+                                    <option>SeedSigner</option>
+                                    <option>Goldfish</option>
+                                    <option>Coldcard Mk3, Mk4 or Mk5</option>
+                                    <option>Coldcard Q</option>
+                                    <option>Blockstream Jade Plus or Jade Core</option>
+                                    <option>Trezor Safe 3, 5 or 7</option>
+                                    <option>Foundation Passport Core</option>
+                                    <option>Foundation Passport Prime</option>
+                                    <option>BitBox02 or BitBox02 Nova</option>
+                                    <option>Ledger Nano S Plus or Nano X</option>
+                                    <option>Keystone 3 Pro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="station-2">Station 2 (KEY 2)</label>
+                                <select id="station-2" data-custom-field="2" autocomplete="off">
+                                    <option>SeedSigner</option>
+                                    <option>Goldfish</option>
+                                    <option>Coldcard Mk3, Mk4 or Mk5</option>
+                                    <option>Coldcard Q</option>
+                                    <option>Blockstream Jade Plus or Jade Core</option>
+                                    <option>Trezor Safe 3, 5 or 7</option>
+                                    <option>Foundation Passport Core</option>
+                                    <option>Foundation Passport Prime</option>
+                                    <option>BitBox02 or BitBox02 Nova</option>
+                                    <option>Ledger Nano S Plus or Nano X</option>
+                                    <option>Keystone 3 Pro</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="station-3">Station 3 (KEY 3)</label>
+                                <select id="station-3" data-custom-field="3" autocomplete="off">
+                                    <option>SeedSigner</option>
+                                    <option>Goldfish</option>
+                                    <option>Coldcard Mk3, Mk4 or Mk5</option>
+                                    <option>Coldcard Q</option>
+                                    <option>Blockstream Jade Plus or Jade Core</option>
+                                    <option>Trezor Safe 3, 5 or 7</option>
+                                    <option>Foundation Passport Core</option>
+                                    <option>Foundation Passport Prime</option>
+                                    <option>BitBox02 or BitBox02 Nova</option>
+                                    <option>Ledger Nano S Plus or Nano X</option>
+                                    <option>Keystone 3 Pro</option>
+                                </select>
+                            </div>
+                            <p class="form-note">Sized for each signer without a sleeve or extra case. The SeedSigner and Goldfish stations fit them in their usual printed cases. Using something else? <a href="../contact.html">Ask before you order</a>.</p>
+                        </div>
                         <div class="buy-box-actions">
                             <button
                                 class="snipcart-add-item btn btn-primary"
@@ -72,6 +123,15 @@
                                 data-item-name="Multisig Ceremony Tray"
                                 data-item-description="3D-printed tray for organizing devices and seed backups during a multisig setup or signing ceremony."
                                 data-item-image="/assets/images/products/multisig-ceremony-tray/main.jpg"
+                                data-item-custom1-name="Station 1 (KEY 1)"
+                                data-item-custom1-options="SeedSigner|Goldfish|Coldcard Mk3, Mk4 or Mk5|Coldcard Q|Blockstream Jade Plus or Jade Core|Trezor Safe 3, 5 or 7|Foundation Passport Core|Foundation Passport Prime|BitBox02 or BitBox02 Nova|Ledger Nano S Plus or Nano X|Keystone 3 Pro"
+                                data-item-custom1-value="SeedSigner"
+                                data-item-custom2-name="Station 2 (KEY 2)"
+                                data-item-custom2-options="SeedSigner|Goldfish|Coldcard Mk3, Mk4 or Mk5|Coldcard Q|Blockstream Jade Plus or Jade Core|Trezor Safe 3, 5 or 7|Foundation Passport Core|Foundation Passport Prime|BitBox02 or BitBox02 Nova|Ledger Nano S Plus or Nano X|Keystone 3 Pro"
+                                data-item-custom2-value="SeedSigner"
+                                data-item-custom3-name="Station 3 (KEY 3)"
+                                data-item-custom3-options="SeedSigner|Goldfish|Coldcard Mk3, Mk4 or Mk5|Coldcard Q|Blockstream Jade Plus or Jade Core|Trezor Safe 3, 5 or 7|Foundation Passport Core|Foundation Passport Prime|BitBox02 or BitBox02 Nova|Ledger Nano S Plus or Nano X|Keystone 3 Pro"
+                                data-item-custom3-value="SeedSigner"
                             >
                                 Add to cart for €39
                             </button>
@@ -88,12 +148,13 @@
 
                     <dl class="spec-list">
                         <div class="spec-row"><dt>Material</dt><dd>PETG</dd></div>
-                        <div class="spec-row"><dt>Device slots</dt><dd>Up to 3, plus space for cards and notes</dd></div>
+                        <div class="spec-row"><dt>Included</dt><dd>3 signing stations of your choice, 1 notes station</dd></div>
+                        <div class="spec-row"><dt>Seed cards</dt><dd>Credit-card size, one per station</dd></div>
                         <div class="spec-row"><dt>Best for</dt><dd>Multisig setup and signing ceremonies</dd></div>
                     </dl>
 
                     <div class="trust-note">
-                        <p>This tray is a Behind the Curtain in-house design. It's a physical organizer and nothing more. It has no effect on the security of the devices or firmware you place in it.</p>
+                        <p>This tray is a Behind the Curtain in-house design. It's a physical organizer and nothing more. It has no effect on the security of the devices or firmware you place in it. Device names are there to show fit. We aren't affiliated with or endorsed by their makers.</p>
                     </div>
                 </div>
             </div>
@@ -143,6 +204,7 @@
     <script src="../script.js"></script>
 
     <script src="../product-gallery.js"></script>
+    <script src="../product-options.js"></script>
 
     <div hidden id="snipcart" data-api-key="YOUR_SNIPCART_PUBLIC_API_KEY"></div>
     <script src="https://cdn.snipcart.com/themes/v3.0/default/snipcart.js"></script>

@@ -84,6 +84,7 @@ Lists skip entries with `draft: true`. Add `?drafts=1` to a page URL to see them
 ├── vendor/                 # marked 18.4.1 and js-yaml 4.3.3, unmodified npm builds
 ├── script.js               # Nav, mobile menu, contact form, scroll animations
 ├── product-gallery.js      # Shop photos from products.json
+├── product-options.js      # Product page dropdowns to Snipcart custom fields
 ├── products.json           # Product names and photo lists
 ├── styles.css
 ├── admin/                  # Decap CMS; config.yml defines the blog and work collections

@@ -1525,6 +1525,14 @@ section[id] {
     white-space: nowrap;
 }
 
+.buy-box-options {
+    margin-bottom: 20px;
+}
+
+.buy-box-options .form-group {
+    margin-bottom: 12px;
+}
+
 .buy-box-actions {
     display: flex;
     flex-wrap: wrap;

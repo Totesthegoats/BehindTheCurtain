@@ -35,7 +35,9 @@
     "name": "Multisig Ceremony Tray",
     "images": [
       "/assets/images/products/multisig-ceremony-tray/main.jpg",
-      "/assets/images/products/multisig-ceremony-tray/in-use.jpg"
+      "/assets/images/products/multisig-ceremony-tray/in-use.jpg",
+      "/assets/images/products/multisig-ceremony-tray/mixed-signers.jpg",
+      "/assets/images/products/multisig-ceremony-tray/station-options.jpg"
     ]
   },
   "seed-word-storage-box": {
